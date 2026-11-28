@@ -15,6 +15,7 @@ bool RK05::unloadCartridge ()
         return false;
 
     cartridge_ = nullptr;
+    audioPlayer_->play ({{"Unload cartridge.wav", PlaybackMode::OneShot}});
     driveSystem_->show (Front::State::Primary);
     stateMachine_->dispatch (UnloadedCartridge {});
     return true;
@@ -31,6 +32,7 @@ bool RK05::loadCartridge (string fileName)
     if (cartridge_ == nullptr)
         return false;
     
+    audioPlayer_->play ({{"Load cartridge.wav", PlaybackMode::OneShot}});
     driveSystem_->show (Front::State::Secondary);
     stateMachine_->dispatch (LoadedCartridge {});
     return true;
