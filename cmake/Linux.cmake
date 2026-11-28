@@ -18,6 +18,7 @@ target_link_options (${TARGET} PRIVATE
 target_link_libraries(${TARGET} PRIVATE
     SDL3
     SDL3_image
+    SDL3_ttf
 )
 
 # Unit-test target
@@ -35,6 +36,7 @@ target_include_directories(${SIM11_TEST_TARGET} PUBLIC
 target_link_libraries(${SIM11_TEST_TARGET} PRIVATE
     SDL3
     SDL3_image
+    SDL3_ttf
 )
 
 enable_testing()
