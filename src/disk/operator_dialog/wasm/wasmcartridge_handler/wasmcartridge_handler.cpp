@@ -49,13 +49,29 @@ void WASMCartridgeHandler::menuItemSelected (const MenuOption* menuOption)
 
 void WASMCartridgeHandler::loadCartridge ()
 {
-    if (diskDrive_->spindleStopped () || diskDrive_->noCartridgeLoaded ())
+    switch (diskDrive_->driveState ())
     {
-        dialog_.uploadFileDialog ([this] (WASMFileDialog::File* file)
-            {this->fileSelected (file); });
+        case DiskDrive::State::NoCartridgeLoaded:
+            dialog_.uploadFileDialog ([this] (WASMFileDialog::File* file)
+                {this->fileSelected (file); });
+            break;
+
+        case DiskDrive::State::NoPower:
+             messageBox_.open ("Apply power before the cartridge can be loaded");
+             break;
+
+        case DiskDrive::State::CartridgeLoaded_SpindleStopped:
+             messageBox_.open ("Unload cartridge before loading another cartridge");
+             break;
+
+        case DiskDrive::State::CartridgeLoaded_DriveSpunUp:
+             messageBox_.open ("Spin down and unload cartridge before loading another cartridge");
+             break;
+
+        default:
+            messageBox_.open ("Unknown error on loading of cartridge");
+            break;
     }
-    else
-        messageBox_.open ("Spin down disk before loading a cartridge");
 }
 
 void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)
@@ -77,40 +93,75 @@ void WASMCartridgeHandler::uploadCompleted (bool success)
 
 void WASMCartridgeHandler::unloadCartridge ()
 {
-    if (diskDrive_->spindleStopped ())
+    switch (diskDrive_->driveState ())
     {
-        diskDrive_->unloadCartridge ();
-        messageBox_.open ("Cartridge has been unloaded");
+        case DiskDrive::State::CartridgeLoaded_SpindleStopped:
+            if (diskDrive_->unloadCartridge ())
+            {
+                if (diskDrive_->requiresConfirmation ())
+                    messageBox_.open ("Cartridge has been unloaded");
+            }
+            else
+                messageBox_.open ("Cartridge could not be unloaded");
+            break;
+
+        case DiskDrive::State::NoPower:
+             messageBox_.open ("Apply power before the cartridge can be unloaded");
+             break;
+
+        case DiskDrive::State::NoCartridgeLoaded:
+             messageBox_.open ("No cartridge to be unloaded");
+             break;
+
+        case DiskDrive::State::CartridgeLoaded_DriveSpunUp:
+             messageBox_.open ("Spin down disk before unloading the cartridge");
+             break;
+
+        default:
+            messageBox_.open ("Unknown error on unloading of cartridge");
+            break;
     }
-    else if (diskDrive_->noCartridgeLoaded ())
-        messageBox_.open ("No cartridge loaded");
-    else
-        messageBox_.open ("Spin down disk before unloading the cartridge");
 }
 
 void WASMCartridgeHandler::downloadCartridge ()
 {
-    if (diskDrive_->spindleStopped ())
+    switch (diskDrive_->driveState ())
     {
-        const string cartridgeFileName = diskDrive_->cartridgeFileName ();
+        case DiskDrive::State::CartridgeLoaded_SpindleStopped:
+            [[fallthrough]];
 
-        if (!cartridgeFileName.empty () && fileExists (cartridgeFileName))
+        case DiskDrive::State::NoPower:
         {
-            dialog_.downloadFileDialog (cartridgeFileName,
-                [this] (WASMFileDialog::DownloadResult result) {this->downloadCompleted (result); });     
+            const string cartridgeFileName = diskDrive_->cartridgeFileName ();
+
+            if (!cartridgeFileName.empty () && fileExists (cartridgeFileName))
+            {
+                dialog_.downloadFileDialog (cartridgeFileName,
+                    [this] (WASMFileDialog::DownloadResult result) {this->downloadCompleted (result); });
+            }
+            break;
         }
-        else
-            messageBox_.open ("No cartridge loaded");
+            
+        case DiskDrive::State::NoCartridgeLoaded:
+             messageBox_.open ("No cartridge to be downloaded");
+             break;
+
+        case DiskDrive::State::CartridgeLoaded_DriveSpunUp:
+             messageBox_.open ("Spin down disk before downloading the cartridge");
+             break;
+
+        default:
+            messageBox_.open ("Unknown error on downloading of cartridge");
+            break;
     }
-    else
-        messageBox_.open ("Spin down disk before downloading the cartridge");
+
 }
 
 void WASMCartridgeHandler::downloadCompleted (WASMFileDialog::DownloadResult result)
 {
     if (result == WASMFileDialog::DownloadResult::Completed ||
             result == WASMFileDialog::DownloadResult::Started)
-        std::cerr << "Bestand opgeslagen\n";
+        std::cerr << "Download completed\n";
     else if (result == WASMFileDialog::DownloadResult::Failed)
         std::cerr << "File could not be downloaded\n"; 
 }
