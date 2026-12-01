@@ -53,18 +53,27 @@ try
 			Trace::Category::Clock |
 			Trace::Category::CpuStep);
 
-	// A H9642 cabinet is 19" wide and has an internal height of 35".
-	// This height corresponds to 20 rack units. The aspect ratio of a H9642
-	// cabinet therefore is 19/35 = 0.54.
-	static const double h9642AspectRatio = 19.0 / 35.0;
+	// One rack unit in a cabinet is 19" wide with a height of 1.75 inches. The
+	// aspect ratio of a cabinet therefore is 19 / 1.75.
+	const double cabinetRatio {19 / 1.75};
+	
+	// For the dimension of the window we take the width of the window as
+    // starting point. The height of the window is then calculated from the
+    // width and the aspect ratio of a cabinet.
 	static const int windowWidth = 500;
-
-	// Create the window with the aspect ratio of a H9642 cabinet for the
-	// panels. Set the window initially hidden as configuring the devices may
+ 
+    // The height in pixels of one rack unit can be calculated with the
+	// following formula:
+    // 19 / 1.75 = windowWidth (in px) / pixelsPerRackUnit 
+    // which can be tranformed to:
+    // pixelsPerRackUnit = windowWidth / cabinetRatio
+	const double pixelsPerRackUnit {windowWidth / cabinetRatio};
+	int windowHeight {static_cast<int> (18_ru * pixelsPerRackUnit)};
+	
+	// Set the window initially hidden as configuring the devices may
 	// throw an exception.
 	SDLWindow sdlWindow {"PDP-11 Console", {100, 100, windowWidth,
-		static_cast<int> (windowWidth / h9642AspectRatio)},
-		{Window::Flag::WindowHidden}};
+		windowHeight}, {Window::Flag::WindowHidden}};
 
     // Create the audio system to be used by the devices that generate sound
 	// Note: the initialization of the sdl audio system takes place in the
