@@ -67,7 +67,7 @@ void BA11_L::createBezel (Cabinet::Position cabinetPosition)
 
     unique_ptr<PanelBuilder> panelBuilder =
         frontWindow_->createDataPanelBuilder (*imageContainer,
-            cabinetPosition, BA11_LConfig::unitHeight);
+            cabinetPosition, unitHeight_);
 
     panelBuilder->createFront ("PDP-11/24 front");
 
