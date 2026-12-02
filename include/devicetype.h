@@ -6,6 +6,7 @@
 // a Unibus.
 enum class BusType
 {
+    None,
     Unibus,
     QBus
 };

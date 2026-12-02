@@ -1,6 +1,6 @@
 #include "ba11nprocessor.h"
 #include "configdata/ba11/ba11n/ba11nconfig/ba11nconfig.h"
-#include "configdata/cabinetprocessor/cabinetprocessor.h"
+#include "configdata/cabinetkeyprocessor/cabinetkeyprocessor.h"
 
 #include <optional>
 
@@ -51,7 +51,7 @@ void BA11_NProcessor::processLogo (iniparser::Value value)
 void BA11_NProcessor::processCabinet (iniparser::Value value)
 {
     optional <Cabinet::Position> cabinetPosition =
-        CabinetProcessor::processCabinetKey (value);
+        CabinetKeyProcessor::processCabinetKey (value);
 
     if (!cabinetPosition.has_value ())
         throw invalid_argument {"Invalid BA11-N cabinet position specified"};

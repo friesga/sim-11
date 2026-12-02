@@ -1,11 +1,11 @@
-#include "cabinetprocessor.h"
+#include "cabinetkeyprocessor.h"
 
 #include <optional>
 
 using std::optional;
 using std::nullopt;
 
-namespace CabinetProcessor
+namespace CabinetKeyProcessor
 {
     optional<Cabinet::Position> processCabinetKey (iniparser::Value value)
     {

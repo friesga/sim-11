@@ -43,7 +43,8 @@ set (CONFIGURATOR_SRCS
     consistencychecker/checkkdf11bconsistency.cpp
     consistencychecker/checkcabinetconsistency.cpp
     consistencychecker/checkromdeviceconsistency.cpp
-    cabinetprocessor/cabinetprocessor.cpp)
+    h950/h950processor/h950processor.cpp
+    cabinetkeyprocessor/cabinetkeyprocessor.cpp)
 
 target_sources (${TARGET} PRIVATE ${CONFIGURATOR_SRCS})
 target_sources (sim-11-wasm PRIVATE ${CONFIGURATOR_SRCS})

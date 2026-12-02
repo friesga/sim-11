@@ -22,12 +22,14 @@
 #include "configdata/serialconfig/dlv11jconfig/dlv11jconfig.h"
 #include "configdata/kdf11/slu/sluconfig/sluconfig.h"
 #include "configdata/kw11l/kw11lconfig/kw11lconfig.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <variant>
 
 using std::variant;
 
 using DeviceConfig = variant<
+    H950Config,
     KD11_NAConfig,
     KDF11_AConfig,
     KDF11_BConfig,

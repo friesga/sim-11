@@ -85,6 +85,8 @@ void PDP_11::configureQbusSystem (SystemConfig const & systemConfig,
     // any Unibus device.
     auto configVisitor = overloaded
     {
+        [this] (H950Config h950Config)
+            { /* Ignore for now */ },
         [this] (KD11_NAConfig kd11_naConfig)
             {processor_ = new KD11_NA (bus_, kd11_naConfig); },
         [this] (KDF11_AConfig kdf11_aConfig)
@@ -150,6 +152,8 @@ void PDP_11::configureUnibusSystem (SystemConfig const & systemConfig,
     // any Qbus device.
     auto configVisitor = overloaded
     {
+        [this] (H950Config h950Config)
+            { /* Ignore for now */ },
         [this] (KD11_NAConfig kd11_naConfig)
             { throw logic_error ("Should not happen"); },
         [this] (KDF11_AConfig kdf11_aConfig)

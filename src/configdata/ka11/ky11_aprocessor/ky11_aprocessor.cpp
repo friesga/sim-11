@@ -1,5 +1,5 @@
 #include "configdata/ka11/ky11_aprocessor/ky11_aprocessor.h"
-#include "configdata/cabinetprocessor/cabinetprocessor.h"
+#include "configdata/cabinetkeyprocessor/cabinetkeyprocessor.h"
 #include "touint.h"
 
 #include <optional>
@@ -36,7 +36,7 @@ void KY11_AProcessor::processValue (iniparser::Section::ValueIterator valueItera
 void KY11_AProcessor::processCabinet (iniparser::Value value)
 {
     optional <Cabinet::Position> cabinetPosition =
-        CabinetProcessor::processCabinetKey (value);
+        CabinetKeyProcessor::processCabinetKey (value);
 
     if (!cabinetPosition.has_value ())
         throw std::invalid_argument {"Invalid cabinet position in KY11-A section"};

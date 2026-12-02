@@ -1,6 +1,6 @@
 #include "rk05processor.h"
 #include "configdata/rk/rk05/rk05config/rk05config.h"
-#include "configdata/cabinetprocessor/cabinetprocessor.h"
+#include "configdata/cabinetkeyprocessor/cabinetkeyprocessor.h"
 
 #include <utility>
 
@@ -77,7 +77,7 @@ void RK05Processor::processWriteProtect (iniparser::Value value)
 void RK05Processor::processCabinet (iniparser::Value value)
 {
 	rk05Config.cabinetPosition =
-		CabinetProcessor::processCabinetKey (value);
+		CabinetKeyProcessor::processCabinetKey (value);
 }
 
 void RK05Processor::processSpinUpTime (iniparser::Value value)

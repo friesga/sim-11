@@ -1,6 +1,6 @@
 #include "ba11lprocessor.h"
 #include "configdata/ba11/ba11l/ba11lconfig/ba11lconfig.h"
-#include "configdata/cabinetprocessor/cabinetprocessor.h"
+#include "configdata/cabinetkeyprocessor/cabinetkeyprocessor.h"
 
 #include <optional>
 
@@ -40,7 +40,7 @@ DeviceConfig BA11_LProcessor::getConfig ()
 void BA11_LProcessor::processCabinet (iniparser::Value value)
 {
     optional <Cabinet::Position> cabinetPosition = 
-        CabinetProcessor::processCabinetKey (value);
+        CabinetKeyProcessor::processCabinetKey (value);
     
     if (!cabinetPosition.has_value ())
         throw invalid_argument {"Invalid BA11-L cabinet position specified"};

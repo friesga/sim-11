@@ -1,5 +1,5 @@
-#ifndef _CABINETPROCESSOR_H_
-#define _CABINETPROCESSOR_H_
+#ifndef _CABINETKEYPROCESSOR_H_
+#define _CABINETKEYPROCESSOR_H_
 
 #include "cabinet/cabinet.h"
 #include "../iniprocessor/iniparser.h"
@@ -18,9 +18,9 @@ using std::optional;
 // This namespace contains functions to process the cabinet key in a
 // device configuration. This key can be present for different devices
 // hence the separation to a separate namespace.
-namespace CabinetProcessor
+namespace CabinetKeyProcessor
 {
     extern optional<Cabinet::Position> processCabinetKey (iniparser::Value value);
 }
 
-#endif // _CABINETPROCESSOR_H_
+#endif // _CABINETKEYPROCESSOR_H_

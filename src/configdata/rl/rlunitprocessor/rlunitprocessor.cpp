@@ -1,6 +1,6 @@
 #include "rlunitprocessor.h"
 #include "configdata/rl/rlunitconfig/rlunitconfig.h"
-#include "configdata/cabinetprocessor/cabinetprocessor.h"
+#include "configdata/cabinetkeyprocessor/cabinetkeyprocessor.h"
 
 #include <utility>
 
@@ -84,7 +84,7 @@ void RLUnitProcessor::processWriteProtect (iniparser::Value value)
 void RLUnitProcessor::processCabinet (iniparser::Value value)
 {
 	rlUnitConfig.cabinetPosition =
-		CabinetProcessor::processCabinetKey (value);
+		CabinetKeyProcessor::processCabinetKey (value);
 }
 
 void RLUnitProcessor::processSpinUpTime (iniparser::Value value)
