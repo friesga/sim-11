@@ -3,6 +3,7 @@
 #include "cmdlineoptions/cmdlineoptions.h"
 #include "chrono/simulatorclock/simulatorclock.h"
 #include "disk/cartridge/cartridge.h"
+#include "diskdrive.h"
 
 #include <gtest/gtest.h>
 #include <stdio.h>
@@ -90,7 +91,8 @@ TEST_F (RLV12CartridgeTest, driveReportsCoverOpen)
         StatusCode::Success);
 
     // Verify the drive reports no cartridge loaded
-    EXPECT_TRUE (rlv12Device->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::NoCartridgeLoaded);
 
     // Verify the controller is ready to perform an operation but the drive
     // is not ready.
@@ -126,7 +128,8 @@ TEST_F (RLV12CartridgeTest, cartridgeCanBeLoaded)
         StatusCode::Success);
 
     // Verify the drive reports no cartridge loaded
-    EXPECT_TRUE (rlv12Device->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::NoCartridgeLoaded);
 
     // Create a new disk image file to be used as a cartridge
     FILE* file = std::fopen ("scratch.img", "wb+");
@@ -135,7 +138,8 @@ TEST_F (RLV12CartridgeTest, cartridgeCanBeLoaded)
     EXPECT_TRUE (rlv12Device->unit (0)->loadCartridge ("scratch.img"));
 
      // Verify the drive reports a cartridge loaded
-    EXPECT_TRUE (rlv12Device->unit (0)->spindleStopped ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_SpindleStopped);
 }
 
 TEST_F (RLV12CartridgeTest, loadCartridgeFails)
@@ -153,7 +157,8 @@ TEST_F (RLV12CartridgeTest, loadCartridgeFails)
         StatusCode::Success);
 
     // Verify the drive reports a cartridge is loaded
-    EXPECT_FALSE (rlv12Device->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 
     // Make sure a disk image is available to load as a cartridge. (This test
     // should not depend on a previous test.)
@@ -181,13 +186,15 @@ TEST_F (RLV12CartridgeTest, cartridgeCanBeUnLoaded)
         StatusCode::Success);
 
     // Verify the drive reports a cartridge is loaded
-    EXPECT_TRUE (rlv12Device->unit (0)->spindleStopped ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_SpindleStopped);   
 
     // Now unload the cartridge
     EXPECT_TRUE (rlv12Device->unit (0)->unloadCartridge ());
 
     // And verify the drive reports no cartridge loaded
-    EXPECT_TRUE (rlv12Device->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::NoCartridgeLoaded);
 }
 
 TEST_F (RLV12CartridgeTest, unloadCartridgeFails)
@@ -205,11 +212,13 @@ TEST_F (RLV12CartridgeTest, unloadCartridgeFails)
         StatusCode::Success);
 
     // Verify the drive reports a cartridge is loaded
-    EXPECT_FALSE (rlv12Device->unit (0)->spindleStopped ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 
     // Now try to unload the cartridge
     EXPECT_FALSE (rlv12Device->unit (0)->unloadCartridge ());
 
     // And verify the drive the cartridge is still loaded
-    EXPECT_FALSE (rlv12Device->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rlv12Device->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 }

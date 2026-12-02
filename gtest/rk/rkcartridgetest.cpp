@@ -6,6 +6,7 @@
 #include "../fakesdl/audio/fakeaudiosystem/fakeaudiosystem.h"
 #include "disk/cartridge/cartridge.h"
 #include "fakecartridgehandler.h"
+#include "diskdrive.h"
 
 #include <gtest/gtest.h>
 #include <stdio.h>
@@ -117,7 +118,8 @@ TEST_F (RK11DCartridgeTest, cartridgeIsLoaded)
     powerOn (rk11dDevice->unit (0));
 
     // Verify the drive reports a cartridge loaded
-    EXPECT_FALSE (rk11dDevice->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rk11dDevice->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 }
 
 TEST_F (RK11DCartridgeTest, cartridgeCanBeLoaded)
@@ -140,7 +142,8 @@ TEST_F (RK11DCartridgeTest, cartridgeCanBeLoaded)
 
     powerOn (rk11dDevice->unit (0));
 
-    EXPECT_TRUE (rk11dDevice->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rk11dDevice->unit (0)->driveState () == 
+        DiskDrive::State::NoCartridgeLoaded);
 
     // Create a new disk image file to be used as a cartridge
     FILE* file = std::fopen ("scratch.img", "wb+");
@@ -149,7 +152,8 @@ TEST_F (RK11DCartridgeTest, cartridgeCanBeLoaded)
     EXPECT_TRUE (rk11dDevice->unit (0)->loadCartridge ("scratch.img"));
 
      // Verify the drive reports a cartridge loaded
-    EXPECT_FALSE (rk11dDevice->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rk11dDevice->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 }
 
 TEST_F (RK11DCartridgeTest, nonExistingFileThrows)
@@ -232,7 +236,8 @@ TEST_F (RK11DCartridgeTest, loadCartridgeFails)
     powerOn (rk11dDevice->unit (0));
 
     // Verify the drive reports a cartridge loaded
-    EXPECT_FALSE (rk11dDevice->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rk11dDevice->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 
     // Loading a cartridge while a cartridge is loaded should fail
     EXPECT_FALSE (rk11dDevice->unit (0)->loadCartridge ("scratch.img"));
@@ -263,7 +268,8 @@ TEST_F (RK11DCartridgeTest, cartridgeCanNotBeUnloaded)
     powerOn (rk11dDevice->unit (0));
 
     // Verify the drive reports a cartridge loaded
-    EXPECT_FALSE (rk11dDevice->unit (0)->noCartridgeLoaded ());
+    EXPECT_TRUE (rk11dDevice->unit (0)->driveState () == 
+        DiskDrive::State::CartridgeLoaded_DriveSpunUp);
 
     // Try to unload the cartridge. This should fail as the drive is spun up
     // because the LOAD/RUN switch is in the upper (RUN) position.
