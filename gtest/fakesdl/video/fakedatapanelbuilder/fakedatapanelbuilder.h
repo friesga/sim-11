@@ -15,6 +15,11 @@ public:
     // Functions required by the PanelBuilder interface
     Front* createFront (string imageFile, Front::EventHandler eventHandler,
         Frame<float> frame = Frame<float> (0, 0, 0, 0)) override;
+    Front* createFront (string primaryImageFile,
+        string secondaryImageFile,
+        Front::State initialState,
+        Front::EventHandler eventHandler,
+        Frame<float> frame) override;
     Indicator* createIndicator (string indicatorOffImage,
         string indicatorOnImage, Indicator::State showFigure,
         Frame<float> frame = Frame<float> (0, 0, 0, 0)) override;

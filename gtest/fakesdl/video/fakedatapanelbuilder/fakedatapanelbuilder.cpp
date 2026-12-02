@@ -13,6 +13,16 @@ Front* FakeDataPanelBuilder::createFront (string imageFile,
     return fronts_.back ().get ();
 }
 
+Front* FakeDataPanelBuilder::createFront (string primaryImageFile,
+    string secondaryImageFile,
+    Front::State initialState,
+    Front::EventHandler eventHandler,
+    Frame<float> frame)
+{
+    fronts_.push_back (make_unique<FakeFront> ());
+    return fronts_.back ().get ();
+}
+
 Indicator* FakeDataPanelBuilder::createIndicator (string indicatorOffImage,
     string indicatorOnImage, Indicator::State showFigure,
     Frame<float> frame)
