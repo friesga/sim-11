@@ -29,6 +29,7 @@
 #include "../ms11pprocessor/ms11pprocessor.h"
 #include "configdata/ba11/ba11l/ba11lprocessor/ba11lprocessor.h"
 #include "configdata/kw11l/kw11lprocessor/kw11lprocessor.h"
+#include "configdata/h950/h950processor/h950processor.h"
 
 #include <map>
 #include <string>
@@ -74,6 +75,7 @@ private:
 
     map<string, DeviceConfigProcessorFactory> deviceConfigProcessorFactories =
 	{
+		{"H950",	&IniProcessor::create<H950Processor>},
 		{"BA11-L",  &IniProcessor::create<BA11_LProcessor>},
 		{"BA11-N",  &IniProcessor::create<BA11_NProcessor>},
 		{"BDV11",   &IniProcessor::create<BDV11Processor>},

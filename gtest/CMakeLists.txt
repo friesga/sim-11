@@ -39,6 +39,7 @@ set (GTEST_SRCS
     configdata/ba11/ba11consistencytest.cpp
     configdata/unibusconsistencytest.cpp
     configdata/romdeviceconsistencytest.cpp
+    configdata/h950configuratortest.cpp
     fakesdl/video/fakebutton/fakebutton.cpp
     fakesdl/video/fakedatapanelbuilder/fakedatapanelbuilder.cpp
     fakesdl/video/fakeindicator/fakeindicator.cpp

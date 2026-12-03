@@ -32,6 +32,6 @@ void H950Processor::processHeight (iniparser::Value value)
 	}
 	catch (std::invalid_argument const&)
 	{
-		throw std::invalid_argument {"Invalid height: " + value.asString ()};
+		throw std::invalid_argument {"Invalid height in H950 section: " + value.asString ()};
 	}
 }
