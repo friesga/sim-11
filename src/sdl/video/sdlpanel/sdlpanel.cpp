@@ -18,12 +18,7 @@ SDLPanel::SDLPanel (unique_ptr<SDLRenderer> &sdlRenderer,
     sdlRenderer_ {sdlRenderer},
     cabinetPosition_ {cabinetPosition},
     targetTexture_ {texture}
-{
-    static const RackUnit h9642Height {20_ru};
-    auto [textureWidth, textureHeight] = targetTexture_.dimensions ();
-    pixelsPerRackUnit_ = textureHeight / h9642Height;
-    panelHeight_ = pixelsPerRackUnit_ * unitHeight;
-}
+{}
 
 // Create a panel from the given PanelComposition.
 SDLPanel::SDLPanel (unique_ptr<SDLRenderer>& sdlRenderer,
