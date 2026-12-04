@@ -20,11 +20,9 @@
 #include <html5.h>
 #include <iostream>
 #include <memory>
+#include <variant>
 
-static const double h9642AspectRatio = 19.0 / 35.0;
-static const int windowWidth = 500;
-const RackUnit unitHeight {3_ru};
-Frame<float> ba11_nFrontFrame {0, 0, 1.0, 1.0};
+using std::get;
 
 std::unique_ptr<SDLWindow> sdlWindow;
 
@@ -50,6 +48,28 @@ SystemConfig createSystemConfig (const char* const& configFile)
     return configProcessor.getSystemConfig ();
 }
 
+RackUnit getCabinetHeight (SystemConfig const &systemConfig)
+{
+	for (auto const& deviceConfig : systemConfig)
+	{
+        if (holds_alternative<H950Config> (deviceConfig))
+            return (get<H950Config> (deviceConfig)).cabinetHeight;
+	}
+	return 0_ru;
+}
+
+EM_JS (void, resizePdp11Window, (int width, int height),
+{
+    const win = window.pdp11Window;
+
+    const extraWidth =
+        win.window.offsetWidth - win.body.clientWidth;
+    const extraHeight =
+        win.window.offsetHeight - win.body.clientHeight;
+
+    win.resize(width + extraWidth, height + extraHeight);
+});
+
 static void renderLoop ()
 {
     sdlWindow->wasmLoop ();
@@ -59,6 +79,24 @@ int main (int argc, char const** argv)
 {
     // Get command line options
     CmdLineOptions cmdLineOptions (argc, argv);
+
+    RackUnit cabinetHeight {0_ru};
+	SystemConfig systemConfig {};
+
+	// If a configuration file is specified create the system configuration from
+    // that file. The cabinet height is then determined from the configuration.
+	// This has to be done before the SDWLWindow is created.
+	if (cmdLineOptions.config_file)
+	{
+		systemConfig = createSystemConfig (cmdLineOptions.config_file);
+		cabinetHeight = getCabinetHeight (systemConfig);
+	}
+
+    // The default cabinet height is 20 rack units. If no configuration file is
+	// specified or if the configuration file does not specify a cabinet height
+    // then the default height is used.
+	if (cabinetHeight == 0_ru)
+        cabinetHeight = 20_ru;
 
     if (!SDL_Init (SDL_INIT_VIDEO))
     {
@@ -72,10 +110,28 @@ int main (int argc, char const** argv)
             string (SDL_GetError ()));
     }
 
-    int windowHeight = static_cast<int> (windowWidth / h9642AspectRatio);
+    // One rack unit in a cabinet is 19" wide with a height of 1.75 inches. The
+	// aspect ratio of a cabinet therefore is 19 / 1.75.
+	const double cabinetRatio {19 / 1.75};
+	
+	// For the dimension of the window we take the width of the window as
+    // starting point. The height of the window is then calculated from the
+    // width and the aspect ratio of a cabinet.
+	static const int windowWidth = 500;
+ 
+    // The height in pixels of one rack unit can be calculated with the
+	// following formula:
+    // 19 / 1.75 = windowWidth (in px) / pixelsPerRackUnit 
+    // which can be tranformed to:
+    // pixelsPerRackUnit = windowWidth / cabinetRatio
+	const double pixelsPerRackUnit {windowWidth / cabinetRatio};
+	int windowHeight {static_cast<int> (cabinetHeight * pixelsPerRackUnit)};
 
+    // Set dimensions of the canvas element in the HTML page and the WinBox
+    // to the required size.
     emscripten_set_canvas_element_size ("#canvas", windowWidth, windowHeight);
     emscripten_set_element_css_size ("#canvas", windowWidth, windowHeight);
+    resizePdp11Window (windowWidth, windowHeight);
 
     // Limit SDL3 keyboard handling to the canvas so it will not conflict with
     // the keyboard handling by xterm.js. The effect if this call is omitted
@@ -113,7 +169,6 @@ int main (int argc, char const** argv)
     // configuration.
     if (cmdLineOptions.config_file)
     {
-        SystemConfig systemConfig = createSystemConfig (cmdLineOptions.config_file);
         pdp11.configureDevices (systemConfig, sdlWindow.get (),
             factory, &sdlAudioSystem);
     }

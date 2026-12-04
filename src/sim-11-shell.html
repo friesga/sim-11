@@ -302,8 +302,9 @@
         const app3 = document.getElementById("app3");
 
         // The dimensions of the WinBox must be equal to the dimensions of
-        // the canvas, as defined in main.cpp.
-        new WinBox("PDP-11", {
+        // the canvas, as defined in main.cpp. The height of both canvas
+        // and this WinBox are calculated and set in main().
+        window.pdp11Window = new WinBox("PDP-11", {
             width: 500,
             height: 921,
             x: 40,
