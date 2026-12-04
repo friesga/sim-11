@@ -33,7 +33,6 @@ void RK05Processor::processValue (iniparser::Section::ValueIterator valueIterato
 
 void RK05Processor::processUnitNumber (iniparser::Value value)
 {
-	rk05Config.unitNumber = value.asInt ();
 	try
 	{
 		rk05Config.unitNumber = value.asInt ();
