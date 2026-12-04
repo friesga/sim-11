@@ -11,8 +11,10 @@
 #include "disk/operator_dialog/SDL/sdlcartridge_handler/sdlcartridge_handler.h"
 
 #include <iostream>
+#include <variant>
 
 using std::cerr;
+using std::get;
 
 SystemConfig createSystemConfig (const char* const &configFile)
 {
@@ -36,6 +38,16 @@ SystemConfig createSystemConfig (const char* const &configFile)
 	return configProcessor.getSystemConfig ();
 }
 
+RackUnit getCabinetHeight (SystemConfig const &systemConfig)
+{
+	for (auto const& deviceConfig : systemConfig)
+	{
+		if (holds_alternative<H950Config> (deviceConfig))
+			return (get<H950Config> (deviceConfig)).cabinetHeight;
+	}
+	return 0_ru;
+}
+
 int main (int argc, char const **argv)
 try
 {
@@ -53,6 +65,24 @@ try
 			Trace::Category::Clock |
 			Trace::Category::CpuStep);
 
+	RackUnit cabinetHeight {0_ru};
+	SystemConfig systemConfig {};
+
+	// If a configuration file is specified create the system configuration from
+    // that file. The cabinet height is then determined from the configuration.
+	// This has to be done before the SDWLWindow is created.
+	if (cmdLineOptions.config_file)
+	{
+		systemConfig = createSystemConfig (cmdLineOptions.config_file);
+		cabinetHeight = getCabinetHeight (systemConfig);
+	}
+
+	// The default cabinet height is 20 rack units. If no configuration file is
+	// specified or if the configuration file does not specify a cabinet height
+    // then the default height is used.
+	if (cabinetHeight == 0_ru)
+        cabinetHeight = 20_ru;
+
 	// One rack unit in a cabinet is 19" wide with a height of 1.75 inches. The
 	// aspect ratio of a cabinet therefore is 19 / 1.75.
 	const double cabinetRatio {19 / 1.75};
@@ -68,7 +98,7 @@ try
     // which can be tranformed to:
     // pixelsPerRackUnit = windowWidth / cabinetRatio
 	const double pixelsPerRackUnit {windowWidth / cabinetRatio};
-	int windowHeight {static_cast<int> (18_ru * pixelsPerRackUnit)};
+	int windowHeight {static_cast<int> (cabinetHeight * pixelsPerRackUnit)};
 	
 	// Set the window initially hidden as configuring the devices may
 	// throw an exception.
@@ -99,8 +129,6 @@ try
 	// configuration.
 	if (cmdLineOptions.config_file)
 	{
-		SystemConfig systemConfig = 
-			createSystemConfig (cmdLineOptions.config_file);
 		pdp11.configureDevices (systemConfig, &sdlWindow,
 			factory, &sdlAudioSystem);
 	}
@@ -128,3 +156,5 @@ catch (const std::exception& ex)
 	cerr << ex.what () << '\n';
 	return 1;
 }
+
+
