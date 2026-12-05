@@ -23,6 +23,7 @@ TEST (RL11ConfigProcessorTest, configProcessed)
 		"units = 1\n"
 
 		"[RL11.RL01]\n"
+        "id = RL01-0\n"
 		"cabinet = 0/0\n"
 		"filename = rl01.dsk\n"
 		"newfile = true\n"
@@ -51,6 +52,7 @@ TEST (RL11ConfigProcessorTest, configProcessed)
 	EXPECT_EQ (rlConfig.common.rlUnitConfig[0]->rlUnitType,
 		RLUnitConfig::RLUnitType::RL01);
 	EXPECT_EQ (rlConfig.common.rlUnitConfig[0]->writeProtect, false);
+	EXPECT_EQ (rlConfig.common.rlUnitConfig[0]->id, "RL01-0");
 }
 
 TEST (RL11ConfigProcessorTest, configProcessorThrows)

@@ -92,6 +92,11 @@ void RLUnitProcessor::processSpinUpTime (iniparser::Value value)
 	rlUnitConfig.spinUpTime = value.asInt();
 }
 
+void RLUnitProcessor::processId (iniparser::Value value)
+{
+	rlUnitConfig.id = value.asString();
+}
+
 // Check the consistency of the configuration of a RL unit.  A valid cabinet
 // position has to be specified.
 void RLUnitProcessor::checkConsistency ()

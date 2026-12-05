@@ -25,7 +25,8 @@ class RLUnitProcessor : public UnitConfigProcessor
 		{"newfile", &RLUnitProcessor::processNewFile},
 		{"write-protect", &RLUnitProcessor::processWriteProtect},
 		{"cabinet", &RLUnitProcessor::processCabinet},
-		{"spin-up-time", &RLUnitProcessor::processSpinUpTime}
+		{"spin-up-time", &RLUnitProcessor::processSpinUpTime},
+		{"id", &RLUnitProcessor::processId}
 	};
 
     void processValue (iniparser::Section::ValueIterator valueIterator);
@@ -38,6 +39,7 @@ class RLUnitProcessor : public UnitConfigProcessor
 	void processWriteProtect (iniparser::Value value);
 	void processCabinet (iniparser::Value value);
 	void processSpinUpTime (iniparser::Value value);
+	void processId (iniparser::Value value);
 
 public:
 	RLUnitProcessor (iniparser::Section* subSection);

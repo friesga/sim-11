@@ -29,6 +29,7 @@ struct RLUnitConfig
 	bool newFile {false};
 	bool writeProtect {false};
 	size_t spinUpTime {0};
+    string id {};
 
     RLUnitConfig ();
 	RLUnitConfig (RLUnitConfigParams const &rlUnitConfigParams);
