@@ -58,3 +58,8 @@ void BA11_NProcessor::processCabinet (iniparser::Value value)
 
     ba11_nConfig.cabinetPosition = cabinetPosition;
 }
+
+void BA11_NProcessor::processId (iniparser::Value value)
+{
+    ba11_nConfig.id = value.asString ();
+}

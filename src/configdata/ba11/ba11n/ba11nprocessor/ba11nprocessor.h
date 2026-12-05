@@ -22,6 +22,7 @@ class BA11_NProcessor : public DeviceConfigProcessor
 	{
 		{"logo", &BA11_NProcessor::processLogo},
 		{"cabinet", &BA11_NProcessor::processCabinet},
+		{"id", &BA11_NProcessor::processId},
 	};
 
 	map<string, BA11_NConfig::Logo> availableLogos =
@@ -36,6 +37,7 @@ class BA11_NProcessor : public DeviceConfigProcessor
 	void processSubsection (iniparser::Section *subSection) override;
 	void processLogo (iniparser::Value value);
 	void processCabinet (iniparser::Value value);
+    void processId (iniparser::Value value);
 
 public:
 	DeviceConfig getConfig () override;

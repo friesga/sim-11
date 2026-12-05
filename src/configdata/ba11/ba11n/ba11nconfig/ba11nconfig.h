@@ -7,6 +7,7 @@
 #include <memory>
 
 #include <optional>
+#include <string>
 
 using std::optional;
 using std::nullopt;
@@ -29,6 +30,7 @@ struct BA11_NConfig : public DeviceType<BusType::QBus>
 
     Logo logo {Logo::PDP_1103L};
     optional<Cabinet::Position> cabinetPosition {nullopt};
+    string id {};
 
     // The BA11-N has a height of three rack units
     static const RackUnit unitHeight;

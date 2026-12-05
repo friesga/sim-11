@@ -209,3 +209,30 @@ TEST (BA11_NConfiguratorTest, cabinetPositionIsCorrect)
 	EXPECT_EQ (ba11_nConfig.cabinetPosition->cabinetNr, 10);
 	EXPECT_EQ (ba11_nConfig.cabinetPosition->height, 20_ru);
 }
+
+TEST (BA11_NConfiguratorTest, idIsAccepted)
+{
+	iniparser::File ft;
+	std::stringstream stream;
+	stream << "[BA11-N]\n"
+		"cabinet = 10/20\n"
+		"id = BA11-N-0\n";
+	stream >> ft;
+
+	IniProcessor iniProcessor;
+	EXPECT_NO_THROW (iniProcessor.process (ft));
+
+	SystemConfig systemConfig =
+		iniProcessor.getSystemConfig ();
+
+	// The only device type in this testset is the BA11-N so if that's
+	// not correct the following tests will fail too.
+	ASSERT_TRUE (holds_alternative<BA11_NConfig> (systemConfig[0]));
+
+	// The device's type is BA11_N so the configuration is a BA11_NConfig object
+	BA11_NConfig ba11_nConfig = get<BA11_NConfig> (systemConfig[0]);
+
+	EXPECT_EQ (ba11_nConfig.cabinetPosition->cabinetNr, 10);
+	EXPECT_EQ (ba11_nConfig.cabinetPosition->height, 20_ru);
+    EXPECT_EQ (ba11_nConfig.id, "BA11-N-0");
+}
