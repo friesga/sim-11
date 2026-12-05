@@ -17,12 +17,14 @@ class H950Processor : public DeviceConfigProcessor
 	std::map<string, Process> valueProcessors =
 	{
 		{"height", &H950Processor::processHeight},
+		{"units",  &H950Processor::processUnits},
 	};
 
 	void processValue (iniparser::Section::ValueIterator valueIterator) override;
 	void checkConsistency () override;
 	void processSubsection (iniparser::Section* subSection) override;
 	void processHeight (iniparser::Value value);
+	void processUnits (iniparser::Value value);
 
 public:
 	DeviceConfig getConfig () override;

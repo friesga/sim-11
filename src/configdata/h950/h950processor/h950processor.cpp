@@ -35,3 +35,16 @@ void H950Processor::processHeight (iniparser::Value value)
 		throw std::invalid_argument {"Invalid height in H950 section: " + value.asString ()};
 	}
 }
+
+void H950Processor::processUnits (iniparser::Value value)
+{
+	try
+	{
+		h950Config.devicePosition =
+			value.asMap ().toMap<std::string, RackUnit> ();
+	}
+	catch (...)
+	{
+		throw std::invalid_argument {"Invalid units key in H950 section: " + value.asString ()};
+    }
+}

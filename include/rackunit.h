@@ -2,6 +2,8 @@
 #define _RACK_UNIT_H_
 
 #include <cstddef>
+#include <string>
+#include <istream>
 
 // Definition of a Rack Unit to avoid confusion with other height definitions.
 // 
@@ -10,6 +12,9 @@
 class RackUnit
 {
 public:
+    friend std::istream& operator>> (std::istream& stream, RackUnit& rackUnit);
+
+    RackUnit ();
     RackUnit (size_t value);
     operator int () const;
 
@@ -23,6 +28,11 @@ public:
 private:
     size_t value_;
 };
+
+inline RackUnit::RackUnit ()
+    :
+    value_ {0}
+{}
 
 inline RackUnit::RackUnit (size_t value)
     :
@@ -69,6 +79,20 @@ inline RackUnit RackUnit::operator-- (int)
     RackUnit temp = *this;
     --*this;
     return temp;
+}
+
+// Definition of a free function to convert a stream to a RackUnit. This
+// operator is used by the iniparser to convert map items to a specific
+// type, in our case a RackUnit. The operator reads a size_t value from
+// the stream and assigns it to the RackUnit value_ member.
+inline std::istream& operator>> (std::istream& stream, RackUnit& rackUnit)
+{
+    size_t value;
+
+    if (stream >> value)
+        rackUnit.value_ = value;
+
+    return stream;
 }
 
 #endif // _RACK_UNIT_H_
