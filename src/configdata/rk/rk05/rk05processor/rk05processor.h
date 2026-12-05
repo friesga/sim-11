@@ -25,7 +25,8 @@ class RK05Processor : public UnitConfigProcessor
 		{"newfile", &RK05Processor::processNewFile},
 		{"write-protect", &RK05Processor::processWriteProtect},
 		{"cabinet", &RK05Processor::processCabinet},
-		{"spin-up-time", &RK05Processor::processSpinUpTime}
+		{"spin-up-time", &RK05Processor::processSpinUpTime},
+		{"id", &RK05Processor::processId}
 	};
 
 	void processValue (iniparser::Section::ValueIterator valueIterator);
@@ -38,6 +39,7 @@ class RK05Processor : public UnitConfigProcessor
 	void processWriteProtect (iniparser::Value value);
 	void processCabinet (iniparser::Value value);
 	void processSpinUpTime (iniparser::Value value);
+	void processId (iniparser::Value value);
 
 public:
 	RK05Processor (iniparser::Section* subSection);

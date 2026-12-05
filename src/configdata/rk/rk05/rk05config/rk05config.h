@@ -20,6 +20,7 @@ struct RK05Config
 	bool newFile {false};
 	bool writeProtect {false};
 	size_t spinUpTime {0};
+	string id {};
 
 	RK05Config ();
 	RK05Config (RK05ConfigParams const& rk05ConfigParams);

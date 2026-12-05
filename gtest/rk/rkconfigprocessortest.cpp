@@ -24,6 +24,7 @@ TEST (RKConfigProcessorTest, configProcessed)
 		"units = 1\n"
 
 		"[RK11-D.RK05]\n"
+        "id = rk01-0\n"
 		"cabinet = 0/0\n"
 		"filename = rk05.dsk\n"
 		"newfile = true\n"
@@ -52,6 +53,7 @@ TEST (RKConfigProcessorTest, configProcessed)
 
 	EXPECT_EQ (rk11dConfig.rk05Config[0]->newFile, true);
 	EXPECT_EQ (rk11dConfig.rk05Config[0]->writeProtect, false);
+	EXPECT_EQ (rk11dConfig.rk05Config[0]->id, "rk01-0");
 }
 
 
@@ -508,4 +510,35 @@ TEST (RKConfigProcessorTest, oddVectorThrows)
 	{
 		FAIL ();
 	}
+}
+
+TEST (RKConfigProcessorTest, missingIdValueDefaults)
+{
+	std::stringstream stream;
+	iniparser::File ft;
+
+	stream << "[RK11-D]\n"
+		"units = 1\n"
+
+		"[RK11-D.RK05]\n"
+		"cabinet = 0/0\n"
+		"id = \n";
+
+	stream >> ft;
+
+	IniProcessor iniProcessor;
+
+	// Verify the configuration is processed without errors
+	EXPECT_NO_THROW (iniProcessor.process (ft));
+
+	// Verify the device is present in the configuration with all attributes
+	// having their correct value.
+	SystemConfig configuration =
+		iniProcessor.getSystemConfig ();
+
+	ASSERT_TRUE (holds_alternative<RK11DConfig> (configuration[0]));
+
+	auto rk11dConfig = get<RK11DConfig> (configuration[0]);
+
+	EXPECT_EQ (rk11dConfig.rk05Config[0]->id, "");
 }

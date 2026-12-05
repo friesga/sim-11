@@ -84,6 +84,12 @@ void RK05Processor::processSpinUpTime (iniparser::Value value)
 	rk05Config.spinUpTime = value.asInt ();
 }
 
+void RK05Processor::processId (iniparser::Value value)
+{
+	rk05Config.id = value.asString ();
+}
+
+
 // Check the consistency of the configuration of a RL unit.  A valid cabinet
 // position has to be specified.
 void RK05Processor::checkConsistency ()
