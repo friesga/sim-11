@@ -5,12 +5,14 @@
 #include "types.h"
 
 #include <optional>
+#include <string>
 
 using std::optional;
 using std::nullopt;
 
 struct KY11_AConfig
 {
+    string id {};
     optional<Cabinet::Position> cabinetPosition {nullopt};
     u16 switchRegister {0};
 

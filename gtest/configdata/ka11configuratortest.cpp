@@ -254,3 +254,31 @@ TEST (KA11ConfiguratorTest, invalidKY11_ASwitchRegisterThrows)
 		FAIL ();
 	}
 }
+
+TEST (KA11ConfiguratorTest, KY11_AIdAccepted)
+{
+	iniparser::File ft;
+	std::stringstream stream;
+	stream << "[KA11]\n"
+		"[KA11.KY11-A]\n"
+		"cabinet = 0/0\n"
+		"id = KY11-A-0\n";
+	stream >> ft;
+
+	IniProcessor iniProcessor;
+	EXPECT_NO_THROW (iniProcessor.process (ft));
+
+	SystemConfig systemConfig =
+		iniProcessor.getSystemConfig ();
+
+	// The only device type in this testset is the KA11.
+	ASSERT_TRUE (holds_alternative<KA11Config> (systemConfig[0]));
+
+	// The device's type is KA11 so the configuration is a KA11Config object
+	auto ka11Config = get<KA11Config> (systemConfig[0]);
+
+	// The KA11 configuration should contain a KY11-A configuration
+	EXPECT_TRUE (ka11Config.ky11_aConfig_);
+
+	EXPECT_EQ (ka11Config.ky11_aConfig_->id, "KY11-A-0");
+}

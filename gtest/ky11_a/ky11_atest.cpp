@@ -29,7 +29,7 @@ protected:
     FakeAudioSystem audioSystem {};
 
     KY11_A ky11a {&bus, &cpuController, &window, &audioSystem,
-        KY11_AConfig {Cabinet::Position {0,0}}};
+        KY11_AConfig {"", Cabinet::Position {0,0}}};
     KA11MachineState machineState {&bus, &cpuData, &cpuController, &mmu, ky11a};
 
     KY11_ATest ()

@@ -32,10 +32,12 @@ private:
 	map<string, Process> valueProcessors =
 	{
 		{"cabinet", &KY11_AProcessor::processCabinet},
+        {"id", &KY11_AProcessor::processId},
 		{"switch_register",& KY11_AProcessor::processSwitchRegister }
 	};
 
     void checkType (string type);
+    void processId (iniparser::Value value);
 	void processCabinet (iniparser::Value value);
 	void processSwitchRegister (iniparser::Value value);
 };

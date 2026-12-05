@@ -44,6 +44,11 @@ void KY11_AProcessor::processCabinet (iniparser::Value value)
     ky11_aConfig_.cabinetPosition = cabinetPosition;
 }
 
+void KY11_AProcessor::processId (iniparser::Value value)
+{
+    ky11_aConfig_.id = value.asString ();
+}
+
 void KY11_AProcessor::processSwitchRegister (iniparser::Value value)
 {
     try
