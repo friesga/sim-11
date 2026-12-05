@@ -21,12 +21,14 @@ class BA11_LProcessor : public DeviceConfigProcessor
 	map<string, Process> valueProcessors =
 	{
 		{"cabinet", &BA11_LProcessor::processCabinet},
+		{"id", &BA11_LProcessor::processId},
 	};
 
 	void processValue (iniparser::Section::ValueIterator valueIterator) override;
 	void checkConsistency () override;
 	void processSubsection (iniparser::Section* subSection) override;
 	void processCabinet (iniparser::Value value);
+    void processId (iniparser::Value value);
 
 public:
 	DeviceConfig getConfig () override;
