@@ -1,6 +1,5 @@
 #include "sdlwindow.h"
 #include "sdl/video/sdlpanel/sdlpanel.h"
-#include "sdl/video/filepanelbuilder/filepanelbuilder.h"
 #include "sdl/video/datapanelbuilder/datapanelbuilder.h"
 #include "sdl/video/sdlevent/sdlevent.h"
 #include "sdl/video/sdlproperties/sdlproperties.h"
@@ -82,18 +81,6 @@ Panel *SDLWindow::createPanel (Cabinet::Position cabinetPosition,
     panels_.push_back (make_unique<SDLPanel> (sdlRenderer_, *targetTexture_,
         cabinetPosition, unitHeight));
     return panels_.back ().get ();
-}
-
-unique_ptr<PanelBuilder> SDLWindow::createFilePanelBuilder (Cabinet::Position cabinetPosition,
-    RackUnit unitHeight)
-{
-    // (Try to) add the panel to the cabinet to keep track of the occupied
-    // panel positions.
-    if (!h9642Cabinet.addUnit (cabinetPosition, unitHeight))
-        throw invalid_argument ("Unit position already occupied. Can't add panel to cabinet");
-
-    return make_unique<FilePanelBuilder> (sdlRenderer_, *targetTexture_,
-        cabinetPosition, unitHeight);
 }
 
 unique_ptr<PanelBuilder> SDLWindow::createDataPanelBuilder (ImageContainer& imageContainer,
