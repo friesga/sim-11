@@ -2,6 +2,7 @@
 #define _H950CONFIG_H_
 
 #include "rackunit.h"
+#include "devicetype.h"
 
 #include <map>
 #include <string>
@@ -12,6 +13,9 @@
 //
 struct H950Config : public DeviceType<BusType::None>
 {
+    H950Config ();
+    H950Config (RackUnit height);
+
     RackUnit cabinetHeight {0_ru};
     std::map<std::string, RackUnit> devicePosition {};
 };

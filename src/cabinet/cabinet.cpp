@@ -2,12 +2,13 @@
 
 #include <stdexcept>
 
+using std::string;
 using std::invalid_argument;
 
-Cabinet::Cabinet (string typeId, RackUnit cabinetHeight)
+Cabinet::Cabinet (const H950Config& cabinetConfig)
     :
-    typeId_ {typeId},
-    cabinetHeight_ {cabinetHeight}
+    cabinetHeight_ {cabinetConfig.cabinetHeight},
+    devicePosition_ {cabinetConfig.devicePosition}
 {
     // Set the sections unoccupied
     for (RackUnit unit = 0_ru; unit < cabinetHeight_; ++unit)
@@ -17,6 +18,14 @@ Cabinet::Cabinet (string typeId, RackUnit cabinetHeight)
 RackUnit Cabinet::height () const
 {
     return cabinetHeight_;
+}
+
+RackUnit Cabinet::postionOf (string deviceId) const
+{
+    auto position = devicePosition_.find (deviceId);
+    if (position == devicePosition_.end ())
+        throw invalid_argument ("Device not found in cabinet");
+    return position->second;
 }
 
 // The unit position refers to the position of the top of the unit.

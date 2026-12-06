@@ -12,7 +12,7 @@ using std::nullopt;
 
 struct KY11_AConfig
 {
-    string id {};
+    std::string id {};
     optional<Cabinet::Position> cabinetPosition {nullopt};
     u16 switchRegister {0};
 

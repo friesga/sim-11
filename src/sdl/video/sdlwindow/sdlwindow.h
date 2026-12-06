@@ -65,8 +65,8 @@ private:
     unique_ptr<SDLTexture> targetTexture_;
 
     // Definition of a cabinet to keep track of occupied positions in
-    // the cabinet. 
-    Cabinet h9642Cabinet {"h9642", 20_ru};
+    // the cabinet.
+    Cabinet h9642Cabinet {H950Config {20_ru}};
 
     // Functions required by the Window interface
     void render () override;

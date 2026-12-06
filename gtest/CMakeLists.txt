@@ -24,7 +24,6 @@ set (GTEST_SRCS
     configdata/bootdeviceconsistencytest.cpp
     configdata/configprocessortest.cpp
     configdata/consoleconsistencytest.cpp
-    configdata/cabinetconsistencytest.cpp
     configdata/bdv11configuratortest.cpp
     configdata/dl11configuratortest.cpp
     configdata/dlv11configuratortest.cpp

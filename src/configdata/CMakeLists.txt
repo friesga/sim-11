@@ -41,8 +41,8 @@ set (CONFIGURATOR_SRCS
     consistencychecker/checkba11consistency.cpp
     consistencychecker/checkmemoryconsistency.cpp
     consistencychecker/checkkdf11bconsistency.cpp
-    consistencychecker/checkcabinetconsistency.cpp
     consistencychecker/checkromdeviceconsistency.cpp
+    h950/h950config/h950config.cpp
     h950/h950processor/h950processor.cpp
     cabinetkeyprocessor/cabinetkeyprocessor.cpp)
 

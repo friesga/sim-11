@@ -2,12 +2,11 @@
 #define _CABINET_H_
 
 #include "rackunit.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <string>
 #include <vector>
-
-using std::string;
-using std::vector;
+#include <map>
 
 // The height of the cabinet is expressed in "rack units"(U).
 // See https://en.wikipedia.org/wiki/19-inch_rack and 
@@ -27,18 +26,19 @@ public:
         RackUnit height;
     };
 
-    Cabinet (string typeId, RackUnit cabinetHeight);
+    Cabinet (const H950Config& cabinetConfig);
     RackUnit height () const;
+    RackUnit postionOf (std::string deviceId) const;
     bool addUnit (Cabinet::Position position, RackUnit unitHeight);
     bool sectionOutOfRange (Cabinet::Position position, RackUnit unitHeight) const;
     bool sectionOccupied (Cabinet::Position position, RackUnit unitHeight) const;
 
 private:
-    string typeId_;
     RackUnit cabinetHeight_;
-    vector<bool> sectionOccupied_;
+    std::map<std::string, RackUnit> devicePosition_;
+    std::vector<bool> sectionOccupied_;
 };
 
-using CabinetConfiguration = vector<Cabinet>;
+using CabinetConfiguration = std::vector<Cabinet>;
 
 #endif // _CABINET_H_

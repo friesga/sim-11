@@ -1,10 +1,11 @@
 #include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 
 TEST (CabinetTest, verifyCabinetIsEmpty)
 {
-    Cabinet testCabinet ("H9642", 5_ru);
+    Cabinet testCabinet {H950Config {5_ru}};
     EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 4_ru}, 1_ru));
     EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 3_ru}, 1_ru));
     EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 2_ru}, 1_ru));
@@ -14,9 +15,10 @@ TEST (CabinetTest, verifyCabinetIsEmpty)
     EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 4_ru}, 5_ru));
 }
 
+
 TEST (CabinetTest, verifyCabinetLimits)
 {
-    Cabinet testCabinet ("H9642", 20_ru);
+    Cabinet testCabinet {H950Config {20_ru}};
     EXPECT_TRUE (testCabinet.sectionOutOfRange (Cabinet::Position {0, 20_ru}, 1_ru));
     EXPECT_TRUE (testCabinet.sectionOutOfRange (Cabinet::Position {0, 0_ru},  2_ru));
 }
@@ -24,7 +26,7 @@ TEST (CabinetTest, verifyCabinetLimits)
 // Verify a reference to a section outside the cabinet's dimensions throws
 TEST (CabinetTest, referenceOutsideCabinetThrows1)
 {
-    Cabinet testCabinet ("H9642", 20_ru);
+    Cabinet testCabinet {H950Config {20_ru}};
 
     try
     {
@@ -45,7 +47,7 @@ TEST (CabinetTest, referenceOutsideCabinetThrows1)
 // then occupied.
 TEST (CabinetTest, unitCanBeAdded)
 {
-    Cabinet testCabinet ("H9642", 5_ru);
+    Cabinet testCabinet {H950Config {5_ru}};
 
     // Add unit at the top position
     EXPECT_TRUE (testCabinet.addUnit (Cabinet::Position {0, 4_ru}, 3_ru));
@@ -63,7 +65,7 @@ TEST (CabinetTest, unitCanBeAdded)
 // Verify a unit cannot be put in an occupied section
 TEST (CabinetTest, unitCanNotBePutInOccupiedSection)
 {
-    Cabinet testCabinet ("H9642", 5_ru);
+    Cabinet testCabinet {H950Config {5_ru}};
 
     // Add unit at the top position
     EXPECT_TRUE (testCabinet.addUnit (Cabinet::Position {0, 4_ru}, 3_ru));
@@ -75,7 +77,7 @@ TEST (CabinetTest, unitCanNotBePutInOccupiedSection)
 // Verify a cabinet can be completely filled
 TEST (CabinetTest, unitCanBeFilledCompletely)
 {
-    Cabinet testCabinet ("H9642", 5_ru);
+    Cabinet testCabinet {H950Config {5_ru}};
 
     // Add unit at the top position and one below
     EXPECT_TRUE (testCabinet.addUnit (Cabinet::Position {0, 4_ru}, 3_ru));

@@ -16,12 +16,11 @@ struct RK05Config
 {
 	u16 unitNumber {0};
 	optional<Cabinet::Position> cabinetPosition {nullopt};
-	string fileName {};
+	std::string fileName {};
 	bool newFile {false};
 	bool writeProtect {false};
 	size_t spinUpTime {0};
-	string id {};
-
+	std::string id {};
 	RK05Config ();
 	RK05Config (RK05ConfigParams const& rk05ConfigParams);
 
@@ -37,7 +36,7 @@ struct RK05Config
 struct RK05ConfigParams
 {
 	u16 unitNumber {0};
-	string fileName {};
+	std::string fileName {};
 	bool newFile {false};
 	bool readOnly {false};
 	bool writeProtect {false};
