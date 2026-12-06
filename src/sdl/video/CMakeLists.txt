@@ -1,6 +1,5 @@
 set (SDL_VIDEO_SRCS
     datapanelbuilder/datapanelbuilder.cpp
-    filepanelbuilder/filepanelbuilder.cpp
     sdlpanel/sdlpanel.cpp
     sdlwindow/sdlwindow.cpp
     sdlindicator/sdlindicator.cpp
