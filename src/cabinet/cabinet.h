@@ -20,6 +20,13 @@ public:
     // device in the cabinet is expressed in rack units, measured from the top
     // of the device. 
     //
+    // The concept of a cabinet position, consisting of a cabinet number and
+    // a cabinet height, doesn't correspond with the idea of a class
+    // Cabinet which describes the layout of a single cabinet. The cabinet
+    // number is included in the position to allow for the possibility of
+    // multiple cabinets in the future. In the future implementation a
+    // cabinet position will be part of a class CabinetConfiguration
+    // which will describe the layout of multiple cabinets.
     struct Position
     {
         size_t cabinetNr;
@@ -28,7 +35,7 @@ public:
 
     Cabinet (const H950Config& cabinetConfig);
     RackUnit height () const;
-    RackUnit postionOf (std::string deviceId) const;
+    Position positionOf (std::string deviceId) const;
     bool addUnit (Cabinet::Position position, RackUnit unitHeight);
     bool sectionOutOfRange (Cabinet::Position position, RackUnit unitHeight) const;
     bool sectionOccupied (Cabinet::Position position, RackUnit unitHeight) const;
@@ -38,7 +45,5 @@ private:
     std::map<std::string, RackUnit> devicePosition_;
     std::vector<bool> sectionOccupied_;
 };
-
-using CabinetConfiguration = std::vector<Cabinet>;
 
 #endif // _CABINET_H_
