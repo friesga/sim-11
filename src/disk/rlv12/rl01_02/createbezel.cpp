@@ -32,17 +32,16 @@ void RL01_02::createBezel (Window* window,
         "load_up_off", "load_up_on",
         "load_down_off", "load_down_on"},
         Button::TwoPositionsState::Up, bind (&RL01_02::loadButtonClicked, this, _1),
-        Indicator::State::On, loadButtonFrame);
+        Indicator::State::On);
 
     // READY indicator, default off
     readyIndicator_ = panelBuilder->createIndicator (
         "ready" + to_string (rlUnitConfig.unitNumber) + "_off",
         "ready" + to_string (rlUnitConfig.unitNumber) + "_on",
-        Indicator::State::Off, readyIndicatorFrame);
-
+        Indicator::State::Off);
     // FAULT indicator, default off
     faultIndicator_ = panelBuilder->createIndicator ("fault_off", "fault_on",
-        Indicator::State::Off, faultIndicatorFrame);
+        Indicator::State::Off);
 
     // WRITE PROTECT switch, initial state depends on unit configuration
     writeProtectButton_ = panelBuilder->createMultiPositionSwitch (
@@ -50,8 +49,7 @@ void RL01_02::createBezel (Window* window,
         rlUnitConfig.writeProtect ? 
             Button::CenteredTwoPositionsState::Down : 
             Button::CenteredTwoPositionsState::Up,
-        bind (&RL01_02::writeProtectButtonClicked, this, _1),
-        writeProtectButtonFrame);
+        bind (&RL01_02::writeProtectButtonClicked, this, _1));
 
     window->addPanel (panelBuilder->getPanel ());
 }

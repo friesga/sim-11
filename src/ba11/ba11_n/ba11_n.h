@@ -19,9 +19,6 @@ public:
     void SRUNReceiver (bool signalValue);
 
 private:
-    // Definition of position and dimensions of the BA11_N panel
-    Frame<float> ba11_nFrontFrame    {0, 0, 1.0, 1.0};
-
     Bus *bus_;
     Window *frontWindow_;
     Indicator *pwrOkLed_;

@@ -28,7 +28,7 @@ DataPanelBuilder::DataPanelBuilder (ImageContainer& imageContainer,
 // is determined from the image metadata in the image container.
 //
 Front* DataPanelBuilder::createFront (string imageFile,
-    Front::EventHandler eventHandler, Frame<float> frame)
+    Front::EventHandler eventHandler)
 {
     fronts_.push_back (make_unique<SDLFront> (move (createTile (imageFile)), eventHandler));
 
@@ -41,8 +41,7 @@ Front* DataPanelBuilder::createFront (string imageFile,
 Front* DataPanelBuilder::createFront (string primaryImageFile,
     string secondaryImageFile,
     Front::State initialState,
-    Front::EventHandler eventHandler,
-    Frame<float> frame)
+    Front::EventHandler eventHandler)
 {
     fronts_.push_back (make_unique<SDLFront> (
         move (createTile (primaryImageFile)),
@@ -52,7 +51,7 @@ Front* DataPanelBuilder::createFront (string primaryImageFile,
 }
 
 Indicator* DataPanelBuilder::createIndicator (string indicatorOffImage,
-    string indicatorOnImage, Indicator::State showFigure, Frame<float> frame)
+    string indicatorOnImage, Indicator::State showFigure)
 {
     indicators_.push_back (make_unique<SDLIndicator> (
         move (createTile (indicatorOffImage)),
@@ -68,8 +67,7 @@ Indicator* DataPanelBuilder::createIndicator (string indicatorOffImage,
 
 IndicatorButton* DataPanelBuilder::createIndicatorLatchingButton (Button::ImageNames const& imageNames,
     Button::TwoPositionsState initialState,
-    Button::EventCallback buttonClicked, Indicator::State showIndicator,
-    Frame<float> frame)
+    Button::EventCallback buttonClicked, Indicator::State showIndicator)
 {
     SDLIndicatorLatchingButton::TileGrid tiles;
 
@@ -105,8 +103,7 @@ IndicatorButton* DataPanelBuilder::createIndicatorLatchingButton (Button::ImageN
 //
 Button* DataPanelBuilder::createMultiPositionSwitch (vector<string> positionImages,
     Button::State initialState,
-    Button::EventCallback switchClicked,
-    Frame<float> frame)
+    Button::EventCallback switchClicked)
 {
     vector<unique_ptr<SDLTile>> positionTiles = createTiles (positionImages);
 

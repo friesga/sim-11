@@ -335,24 +335,19 @@ public:
     // will be used.
     //
     virtual Front* createFront (string imageFile,
-        Front::EventHandler eventHandler = nullptr,
-        Frame<float> frame = Frame<float> {0, 0, 0, 0}) = 0;
+        Front::EventHandler eventHandler = nullptr) = 0;
     virtual Front* createFront (string primaryImageFile,
         string secondaryImageFile,
         Front::State initialState = Front::State::Primary,
-        Front::EventHandler eventHandler = nullptr,
-        Frame<float> frame = Frame<float> {0, 0, 0, 0}) = 0;
+        Front::EventHandler eventHandler = nullptr) = 0;
     virtual Indicator* createIndicator (string indicatorOffImage,
-        string indicatorOnImage, Indicator::State showFigure,
-        Frame<float> frame = Frame<float> {0, 0, 0, 0}) = 0;
+        string indicatorOnImage, Indicator::State showFigure) = 0;
     virtual IndicatorButton* createIndicatorLatchingButton (Button::ImageNames const& imageNames,
         Button::TwoPositionsState initialState,
-        Button::EventCallback buttonClicked, Indicator::State showIndicator,
-        Frame<float> frame) = 0;
+        Button::EventCallback buttonClicked, Indicator::State showIndicator) = 0;
     virtual Button* createMultiPositionSwitch (vector<string> positionImages,
         Button::State initialState,
-        Button::EventCallback switchClicked,
-        Frame<float> frame = Frame<float> {0, 0, 0, 0}) = 0;
+        Button::EventCallback switchClicked) = 0;
     virtual unique_ptr<Panel> getPanel () = 0;
     virtual ~PanelBuilder () = default;
 };
