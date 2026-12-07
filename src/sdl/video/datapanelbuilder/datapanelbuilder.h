@@ -28,21 +28,17 @@ public:
         Cabinet::Position cabinetPosition, RackUnit unitHeight);
 
     // Definition of functions required by the PanelBuilder interface
-    Front* createFront (string imageFile, Front::EventHandler eventHandler,
-        Frame<float> frame) override;
+    Front* createFront (string imageFile, Front::EventHandler eventHandler) override;
     Front* createFront (string primaryImageFile, string secondaryImageFile,
-        Front::State initialState, Front::EventHandler eventHandler,
-        Frame<float> frame) override;
+        Front::State initialState, Front::EventHandler eventHandler) override;
     Indicator* createIndicator (string indicatorOffImage, string indicatorOnImage,
-        Indicator::State showFigure, Frame<float> frame) override;
+        Indicator::State showFigure) override;
     Button* createMultiPositionSwitch (vector<string> positionImages,
         Button::State initialState,
-        Button::EventCallback switchClicked,
-        Frame<float> frame = Frame<float> {0, 0, 0, 0}) override;
+        Button::EventCallback switchClicked) override;
     IndicatorButton* createIndicatorLatchingButton (Button::ImageNames const& imageNames,
         Button::TwoPositionsState initialState,
-        Button::EventCallback buttonClicked, Indicator::State showIndicator,
-        Frame<float> frame) override;
+        Button::EventCallback buttonClicked, Indicator::State showIndicator) override;
     unique_ptr<Panel> getPanel () override;
 
 private:

@@ -182,12 +182,6 @@ private:
     Indicator* faultIndicator_ {&dummyIndicator_};
     Button* writeProtectButton_ {&dummyButton_};
 
-    // Button and indicators positions and dimensions
-    Frame<float> loadButtonFrame         {0.703, 0.538, 0.030, 0.060};
-    Frame<float> readyIndicatorFrame     {0.743, 0.538, 0.030, 0.060};
-    Frame<float> faultIndicatorFrame     {0.783, 0.538, 0.030, 0.060};
-    Frame<float> writeProtectButtonFrame {0.823, 0.538, 0.030, 0.060};
-
     StatusCode configure (const RLUnitConfig& rlUnitConfig);
     void createBezel (Window* window, const RLUnitConfig& rlUnitConfig);
     DiskAddress darToDiskAddress (int32_t diskAddress) const;
