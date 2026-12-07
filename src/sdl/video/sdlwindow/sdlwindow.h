@@ -29,8 +29,6 @@ public:
 
     // Functions required by the Window interface
     void show () override;
-    Panel *createPanel (Cabinet::Position cabinetPosition,
-        RackUnit unitHeight) override;
     unique_ptr<PanelBuilder> createDataPanelBuilder (ImageContainer& imageContainer,
         Cabinet::Position cabinetPosition, RackUnit unitHeight) override;
     void addPanel (unique_ptr<Panel> panel) override;

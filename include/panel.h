@@ -362,8 +362,6 @@ public:
     };
     
     virtual void show () = 0;
-    virtual Panel *createPanel (Cabinet::Position cabinetPosition,
-        RackUnit unitHeight) = 0;
     virtual unique_ptr<PanelBuilder> createDataPanelBuilder (ImageContainer& imageContainer,
         Cabinet::Position cabinetPosition, RackUnit unitHeight) = 0;
     virtual void addPanel (unique_ptr<Panel> panel) = 0;

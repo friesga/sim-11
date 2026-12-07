@@ -6,12 +6,6 @@ void FakeWindow::show ()
 {
 }
 
-Panel* FakeWindow::createPanel (Cabinet::Position cabinetPosition,
-    RackUnit unitHeight) 
-{
-    return nullptr;
-}
-
 unique_ptr<PanelBuilder> FakeWindow::createDataPanelBuilder (ImageContainer& imageContainer,
     Cabinet::Position cabinetPosition, RackUnit unitHeight) 
 {
