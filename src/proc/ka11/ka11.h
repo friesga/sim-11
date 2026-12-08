@@ -27,8 +27,8 @@ using std::unique_ptr;
 class KA11 : public PDP11Processor
 {
 public:
-    KA11 (Bus* bus, Window* window, AudioSystem* audioSystem,
-        const KA11Config& ka11Config);
+    KA11 (Bus* bus, Cabinet* cabinet, Window* window,
+        AudioSystem* audioSystem, const KA11Config& ka11Config);
     ~KA11 ();
 
     // Functions required by the BusDevice interface

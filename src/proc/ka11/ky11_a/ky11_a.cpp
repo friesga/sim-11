@@ -13,7 +13,8 @@ using std::placeholders::_2;
 using std::make_unique;
 
 KY11_A::KY11_A (Bus* bus, Interfaces::CpuController* cpuController,
-    Window* window, AudioSystem* audioSystem, const KY11_AConfig& ky11_aConfig)
+    Cabinet* cabinet, Window* window, AudioSystem* audioSystem,
+    const KY11_AConfig& ky11_aConfig)
     :
     bus_ {bus},
     cpuController_ {cpuController}
@@ -26,6 +27,9 @@ KY11_A::KY11_A (Bus* bus, Interfaces::CpuController* cpuController,
     unique_ptr<PanelBuilder> panelBuilder =
         window->createDataPanelBuilder (*imageContainer,
             *ky11_aConfig.cabinetPosition, ky11_aConfig.unitHeight);
+
+    Cabinet::Position cabinetPosition = 
+        cabinet->addUnit (ky11_aConfig.id, KY11_AConfig::unitHeight);
 
     createBezel (window, ky11_aConfig, panelBuilder);
 

@@ -52,7 +52,8 @@ public:
     friend class KY11_ATest_haltHaltsProgramOperation_Test;
     friend class KY11_ATest_resetLoadsTempRegister_Test;
 
-    KY11_A (Bus* bus, Interfaces::CpuController* cpuController, Window* window,
+    KY11_A (Bus* bus, Interfaces::CpuController* cpuController,
+        Cabinet* cabinet, Window* window,
         AudioSystem* audioSystem, const KY11_AConfig& ky11_aConfig);
 
     // Functions required by the KY11Console interface
