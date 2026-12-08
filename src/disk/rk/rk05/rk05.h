@@ -37,8 +37,8 @@ class RK05 : public DiskDrive
 public:
     friend class RK11DCartridgeTest;
 
-    RK05 (Bus* bus, DriveInterface* controller, Window* window,
-        AudioSystem* audioSystem,
+    RK05 (Bus* bus, DriveInterface* controller, Cabinet* cabinet,
+        Window* window, AudioSystem* audioSystem,
         const CartridgeHandlerFactory cartridgeHandlerFactory,
         const RK05Config& rk05Config);
     ~RK05 ();
@@ -191,7 +191,8 @@ private:
         DiskDrive::State::NoPower                             // EmergencyShutdown
     };
 
-    void createBezel (Window* window, const RK05Config& rk05Config);
+    void createBezel (Window* window, const RK05Config& rk05Config,
+        Cabinet::Position cabinetPosition);
     void runLoadSwitchClicked (Button::State state);
     void wtprotSwitchClicked (Button::State state);
     void driveThread ();

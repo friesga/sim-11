@@ -10,14 +10,15 @@ using std::to_string;
 using std::unique_ptr;
 using std::make_unique;
 
-void RK05::createBezel (Window* window, const RK05Config& rk05Config)
+void RK05::createBezel (Window* window, const RK05Config& rk05Config,
+    Cabinet::Position cabinetPosition)
 {
     unique_ptr<ImageContainer> imageContainer =
         make_unique<OpenRasterFile> ("resources/RK05.ora");
 
     unique_ptr<PanelBuilder> panelBuilder =
         window->createDataPanelBuilder (*imageContainer,
-            rk05Config.cabinetPosition.value (), RK05Config::unitHeight);
+            cabinetPosition, RK05Config::unitHeight);
 
     panelBuilder->createFront ("RK05 front",
         bind (&RK05::handleOperatorRequest, this, _1));

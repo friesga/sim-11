@@ -21,8 +21,8 @@ using std::placeholders::_1;
 
 using namespace RKTypes;
 
-RK05::RK05 (Bus* bus, DriveInterface* controller, Window* window,
-    AudioSystem* audioSystem,
+RK05::RK05 (Bus* bus, DriveInterface* controller, Cabinet* cabinet, 
+    Window* window, AudioSystem* audioSystem,
     const CartridgeHandlerFactory cartridgeHandlerFactory,
     const RK05Config& rk05Config)
     : 
@@ -49,7 +49,11 @@ RK05::RK05 (Bus* bus, DriveInterface* controller, Window* window,
     // cartridge, as the state of the cartridge pointer is used in
     // createBezel().
     if (window != nullptr)
-        createBezel (window, rk05Config);
+    {
+        Cabinet::Position cabinetPosition = 
+            cabinet->addUnit (rk05Config.id, RK05Config::unitHeight);
+        createBezel (window, rk05Config, cabinetPosition);
+    }
 
     // Initialize the drive status before an event is dispatched to the
     // state machine as the drive status is changed by the state machine
