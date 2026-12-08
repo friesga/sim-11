@@ -17,11 +17,14 @@ using std::unique_ptr;
 // Constructor
 // Create a window showing the BA11-L start a thread handling the events
 // and render the lamps and switches.
-BA11_L::BA11_L (Bus* bus, Window* window, const BA11_LConfig& ba11lConfig)
+BA11_L::BA11_L (Bus* bus, Cabinet* cabinet, Window* window,
+    const BA11_LConfig& ba11lConfig)
     :
     bus_ {bus},
     frontWindow_ {window}
 {
+    Cabinet::Position cabinetPosition = 
+        cabinet->addUnit (ba11lConfig.id, BA11_LConfig::unitHeight);
     createBezel (ba11lConfig.cabinetPosition.value ());
 }
 

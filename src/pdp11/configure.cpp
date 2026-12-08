@@ -195,8 +195,8 @@ void PDP_11::configureUnibusSystem (SystemConfig const & systemConfig,
             {processor_ = new KDF11_U (bus_, kdf11_uConfig); },
         [this] (MS11PConfig ms11pConfig)
             {memoryDevices_.push_back (new MS11P (bus_, ms11pConfig)); },
-        [this, window] (BA11_LConfig ba11_lConfig)
-            {ba11_l_ = std::make_unique<BA11_L> (bus_, window, ba11_lConfig); },
+        [this, cabinet, window] (BA11_LConfig ba11_lConfig)
+            {ba11_l_ = std::make_unique<BA11_L> (bus_, cabinet, window, ba11_lConfig); },
         [this] (DL11Config dl11Config)
             { busDevices_.emplace_back (new DL11 (bus_, dl11Config)); },
         [this] (M792Config m792Config)
