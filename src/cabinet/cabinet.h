@@ -35,10 +35,10 @@ public:
 
     Cabinet (const H950Config& cabinetConfig);
     RackUnit height () const;
-    Position positionOf (std::string deviceId) const;
+    Cabinet::Position addUnit (std::string deviceId, RackUnit unitHeight);
     bool addUnit (Cabinet::Position position, RackUnit unitHeight);
-    bool sectionOutOfRange (Cabinet::Position position, RackUnit unitHeight) const;
-    bool sectionOccupied (Cabinet::Position position, RackUnit unitHeight) const;
+    bool sectionOutOfRange (RackUnit position, RackUnit unitHeight) const;
+    bool sectionOccupied (RackUnit position, RackUnit unitHeight) const;
 
 private:
     RackUnit cabinetHeight_;

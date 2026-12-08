@@ -6,21 +6,21 @@
 TEST (CabinetTest, verifyCabinetIsEmpty)
 {
     Cabinet testCabinet {H950Config {5_ru}};
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 4_ru}, 1_ru));
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 3_ru}, 1_ru));
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 2_ru}, 1_ru));
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 1_ru}, 1_ru));
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 0_ru}, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (4_ru, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (3_ru, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (2_ru, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (1_ru, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (0_ru, 1_ru));
 
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 4_ru}, 5_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (4_ru, 5_ru));
 }
 
 
 TEST (CabinetTest, verifyCabinetLimits)
 {
     Cabinet testCabinet {H950Config {20_ru}};
-    EXPECT_TRUE (testCabinet.sectionOutOfRange (Cabinet::Position {0, 20_ru}, 1_ru));
-    EXPECT_TRUE (testCabinet.sectionOutOfRange (Cabinet::Position {0, 0_ru},  2_ru));
+    EXPECT_TRUE (testCabinet.sectionOutOfRange (20_ru, 1_ru));
+    EXPECT_TRUE (testCabinet.sectionOutOfRange (0_ru,  2_ru));
 }
 
 // Verify a reference to a section outside the cabinet's dimensions throws
@@ -30,7 +30,7 @@ TEST (CabinetTest, referenceOutsideCabinetThrows1)
 
     try
     {
-        testCabinet.sectionOccupied (Cabinet::Position {0, 20_ru}, 1_ru);
+        testCabinet.sectionOccupied (20_ru, 1_ru);
         FAIL ();
     }
     catch (std::invalid_argument const& except)
@@ -53,13 +53,13 @@ TEST (CabinetTest, unitCanBeAdded)
     EXPECT_TRUE (testCabinet.addUnit (Cabinet::Position {0, 4_ru}, 3_ru));
 
     // Verify the section is now filled
-    EXPECT_TRUE (testCabinet.sectionOccupied (Cabinet::Position {0, 4_ru}, 1_ru));
-    EXPECT_TRUE (testCabinet.sectionOccupied (Cabinet::Position {0, 3_ru}, 1_ru));
-    EXPECT_TRUE (testCabinet.sectionOccupied (Cabinet::Position {0, 2_ru}, 1_ru));
+    EXPECT_TRUE (testCabinet.sectionOccupied (4_ru, 1_ru));
+    EXPECT_TRUE (testCabinet.sectionOccupied (3_ru, 1_ru));
+    EXPECT_TRUE (testCabinet.sectionOccupied (2_ru, 1_ru));
 
     // Verify other positions are empty
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 1_ru}, 1_ru));
-    EXPECT_FALSE (testCabinet.sectionOccupied (Cabinet::Position {0, 0_ru}, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (1_ru, 1_ru));
+    EXPECT_FALSE (testCabinet.sectionOccupied (0_ru, 1_ru));
 }
 
 // Verify a unit cannot be put in an occupied section
@@ -83,6 +83,5 @@ TEST (CabinetTest, unitCanBeFilledCompletely)
     EXPECT_TRUE (testCabinet.addUnit (Cabinet::Position {0, 4_ru}, 3_ru));
     EXPECT_TRUE (testCabinet.addUnit (Cabinet::Position {0, 1_ru}, 2_ru));
 
-    EXPECT_TRUE (testCabinet.sectionOccupied (Cabinet::Position {0, 4_ru}, 5_ru));
+    EXPECT_TRUE (testCabinet.sectionOccupied (4_ru, 5_ru));
 }
-

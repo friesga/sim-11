@@ -20,11 +20,23 @@ RackUnit Cabinet::height () const
     return cabinetHeight_;
 }
 
-Cabinet::Position Cabinet::positionOf (string deviceId) const
+Cabinet::Position Cabinet::addUnit (string deviceId, RackUnit unitHeight)
 {
     auto position = devicePosition_.find (deviceId);
     if (position == devicePosition_.end ())
         throw invalid_argument ("Device not found in cabinet");
+
+    if (sectionOutOfRange (position->second, unitHeight) ||
+            sectionOccupied (position->second, unitHeight))
+        throw invalid_argument ("Section for " + deviceId + " out of range");
+
+    if (sectionOccupied (position->second, unitHeight))
+        throw invalid_argument ("Section for " + deviceId + " occupied");
+
+    for (RackUnit unit = position->second;
+            unit > position->second - unitHeight; --unit)
+        sectionOccupied_[unit] = true;
+
     return {0, position->second};
 }
 
@@ -32,8 +44,8 @@ Cabinet::Position Cabinet::positionOf (string deviceId) const
 bool Cabinet::addUnit (Cabinet::Position unitPosition,
     RackUnit unitHeight)
 {
-    if (sectionOutOfRange (unitPosition, unitHeight) ||
-            sectionOccupied (unitPosition, unitHeight))
+    if (sectionOutOfRange (unitPosition.height, unitHeight) ||
+            sectionOccupied (unitPosition.height, unitHeight))
         return false;
 
     for (RackUnit unit = unitPosition.height;
@@ -42,22 +54,21 @@ bool Cabinet::addUnit (Cabinet::Position unitPosition,
 
     return true;
 }
-bool Cabinet::sectionOutOfRange (Cabinet::Position position,
+bool Cabinet::sectionOutOfRange (RackUnit position,
     RackUnit unitHeight) const
 { 
-    return (position.height >= cabinetHeight_ ||
-        position.height - unitHeight + 1 < 0_ru ||
-        position.cabinetNr != 0);
+    return (position >= cabinetHeight_ ||
+        position - unitHeight + 1 < 0_ru);
 }
 
-bool Cabinet::sectionOccupied (Cabinet::Position position,
+bool Cabinet::sectionOccupied (RackUnit position,
     RackUnit unitHeight) const
 {
     if (sectionOutOfRange (position, unitHeight))
         throw invalid_argument ("Reference outside the cabinet");
 
-    for (RackUnit unit = position.height; 
-        unit > position.height - unitHeight; --unit)
+    for (RackUnit unit = position; 
+        unit > position - unitHeight; --unit)
     {
         if (sectionOccupied_[unit])
             return true;
