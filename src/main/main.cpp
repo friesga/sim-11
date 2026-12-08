@@ -127,11 +127,11 @@ try
 	// configuration.
 	if (cmdLineOptions.config_file)
 	{
-		pdp11.configureDevices (systemConfig, &sdlWindow,
+		pdp11.configureDevices (systemConfig, cabinet.get(), &sdlWindow,
 			factory, &sdlAudioSystem);
 	}
 	else
-		pdp11.configureDevices (&sdlWindow, factory,
+		pdp11.configureDevices (cabinet.get(), &sdlWindow, factory,
 			&sdlAudioSystem);
 
 	// Configuration succeeded and required size of the window is known so it

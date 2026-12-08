@@ -41,6 +41,19 @@ using namespace rxv21;
 
 class PDP_11
 {
+public:
+	PDP_11 (CmdLineOptions const &cmdLineOptions);
+	~PDP_11 ();
+	void configureDevices (Cabinet* cabinet, Window *window, 
+		CartridgeHandlerFactory& cartridgeHandlerFactory,
+		AudioSystem* audioSystem);
+    void configureDevices (SystemConfig const& systemConfig, Cabinet* cabinet,
+		Window *window, CartridgeHandlerFactory& cartridgeHandlerFactory,
+		AudioSystem* audioSystem);
+	void run ();
+	void reset ();
+
+private:
 	// A PDP-11 is using either a Unibus or a Qbus.
 	Bus* bus_ {nullptr};
 
@@ -61,24 +74,14 @@ class PDP_11
 	CmdLineOptions const &cmdLineOptions_;
 
 	void configureQbusSystem (SystemConfig const & systemConfig,
-		Window* window, CartridgeHandlerFactory& cartridgeHandlerFactory,
-		AudioSystem* audioSystem);
-	void configureUnibusSystem (SystemConfig const & systemConfig,
-		Window* window, CartridgeHandlerFactory& cartridgeHandlerFactory,
-		AudioSystem* audioSystem);
-	void installModules ();
-
-public:
-	PDP_11 (CmdLineOptions const &cmdLineOptions);
-	~PDP_11 ();
-	void configureDevices (Window *window,
+		Cabinet* cabinet, Window* window,
 		CartridgeHandlerFactory& cartridgeHandlerFactory,
 		AudioSystem* audioSystem);
-	void configureDevices (SystemConfig const & systemConfig,
-		Window *window, CartridgeHandlerFactory& cartridgeHandlerFactory,
+	void configureUnibusSystem (SystemConfig const & systemConfig,
+		Cabinet* cabinet, Window* window,
+		CartridgeHandlerFactory& cartridgeHandlerFactory,
 		AudioSystem* audioSystem);
-	void run ();
-	void reset ();
+	void installModules ();
 };
 
 #endif // !_PDP11_H_

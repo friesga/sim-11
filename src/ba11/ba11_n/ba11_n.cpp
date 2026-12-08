@@ -16,7 +16,8 @@ using std::make_unique;
 // Constructor
 // Create a window showing the BA11-N and devices and then start a thread
 // handling the events and render the lamps and switches.
-BA11_N::BA11_N (Bus* bus, Window *window, const BA11_NConfig& ba11_nConfig)
+BA11_N::BA11_N (Bus* bus, Cabinet* cabinet,Window *window, 
+    const BA11_NConfig& ba11_nConfig)
     :
     bus_ {bus},
     frontWindow_ {window},

@@ -27,7 +27,7 @@ using std::get;
 // Configure the system with a default configuration. Create a bare system
 // without any files attached.
 //
-void PDP_11::configureDevices (Window *window,
+void PDP_11::configureDevices (Cabinet* cabinet, Window *window,
     CartridgeHandlerFactory& cartridgeHandlerFactory,
     AudioSystem* audioSystem)
 {
@@ -45,7 +45,7 @@ void PDP_11::configureDevices (Window *window,
     busDevices_.emplace_back (new BDV11 (bus_));
     busDevices_.emplace_back (new RXV21 (bus_));
     busDevices_.emplace_back (new RLV12 (bus_));
-    ba11_n_ = std::make_unique<BA11_N> (bus_, window, 
+    ba11_n_ = std::make_unique<BA11_N> (bus_, cabinet, window,
         BA11_NConfig {Cabinet::Position {0, 19_ru}});
 
     installModules ();
@@ -56,7 +56,8 @@ void PDP_11::configureDevices (Window *window,
 // Accessing a non-configured device will result in a bus time-out
 // and the BDV11 boot will halt at address 000010.
 void PDP_11::configureDevices (SystemConfig const & systemConfig,
-    Window *window, CartridgeHandlerFactory& cartridgeHandlerFactory,
+    Cabinet* cabinet, Window *window,
+    CartridgeHandlerFactory& cartridgeHandlerFactory,
     AudioSystem* audioSystem)
 {
     // Check for presence of necessary devices
@@ -64,10 +65,10 @@ void PDP_11::configureDevices (SystemConfig const & systemConfig,
     consistencyChecker.checkAll ();
 
     if (systemConfig.isQbusSystem ())
-        configureQbusSystem (systemConfig, window, cartridgeHandlerFactory,
+        configureQbusSystem (systemConfig, cabinet, window, cartridgeHandlerFactory,
             audioSystem);
     else
-        configureUnibusSystem (systemConfig, window, cartridgeHandlerFactory,
+        configureUnibusSystem (systemConfig, cabinet, window, cartridgeHandlerFactory,
             audioSystem);
 
     installModules ();
@@ -75,7 +76,8 @@ void PDP_11::configureDevices (SystemConfig const & systemConfig,
 }
 
 void PDP_11::configureQbusSystem (SystemConfig const & systemConfig,
-    Window* window, CartridgeHandlerFactory& cartridgeHandlerFactory,
+    Cabinet* cabinet, Window* window,
+    CartridgeHandlerFactory& cartridgeHandlerFactory,
     AudioSystem* audioSystem)
 { 
     // Create the Qbus to be used in this system
@@ -113,8 +115,8 @@ void PDP_11::configureQbusSystem (SystemConfig const & systemConfig,
         [this, window, cartridgeHandlerFactory] (RLV12Config rlv12Config)
             {busDevices_.emplace_back (new RLV12 (bus_, window,
                 cartridgeHandlerFactory, rlv12Config)); },
-        [this, window] (BA11_NConfig ba11_nConfig)
-            {ba11_n_ = std::make_unique<BA11_N> (bus_, window, ba11_nConfig); },
+        [this, cabinet, window] (BA11_NConfig ba11_nConfig)
+            {ba11_n_ = std::make_unique<BA11_N> (bus_, cabinet, window, ba11_nConfig); },
         [this] (KT24Config kt24Config)
             { throw logic_error ("Should not happen"); },
         [this] (M9312Config m9312Config)
@@ -142,7 +144,8 @@ void PDP_11::configureQbusSystem (SystemConfig const & systemConfig,
 }
 
 void PDP_11::configureUnibusSystem (SystemConfig const & systemConfig,
-    Window* window, CartridgeHandlerFactory& cartridgeHandlerFactory,
+    Cabinet* cabinet, Window* window,
+    CartridgeHandlerFactory& cartridgeHandlerFactory,
     AudioSystem* audioSystem)
 {
     // Create the Unibus to be used in this system
