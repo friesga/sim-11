@@ -38,14 +38,14 @@ SystemConfig createSystemConfig (const char* const &configFile)
 	return configProcessor.getSystemConfig ();
 }
 
-RackUnit getCabinetHeight (SystemConfig const &systemConfig)
+const H950Config* getCabinetConfig (SystemConfig const &systemConfig)
 {
 	for (auto const& deviceConfig : systemConfig)
 	{
 		if (holds_alternative<H950Config> (deviceConfig))
-			return (get<H950Config> (deviceConfig)).cabinetHeight;
+			return &get<H950Config> (deviceConfig);
 	}
-	return 0_ru;
+	return nullptr;
 }
 
 int main (int argc, char const **argv)
@@ -65,8 +65,8 @@ try
 			Trace::Category::Clock |
 			Trace::Category::CpuStep);
 
-	RackUnit cabinetHeight {0_ru};
 	SystemConfig systemConfig {};
+	unique_ptr<Cabinet> cabinet {nullptr};
 
 	// If a configuration file is specified create the system configuration from
     // that file. The cabinet height is then determined from the configuration.
@@ -74,14 +74,12 @@ try
 	if (cmdLineOptions.config_file)
 	{
 		systemConfig = createSystemConfig (cmdLineOptions.config_file);
-		cabinetHeight = getCabinetHeight (systemConfig);
+        cabinet = make_unique<Cabinet> (*getCabinetConfig (systemConfig));
 	}
-
-	// The default cabinet height is 20 rack units. If no configuration file is
-	// specified or if the configuration file does not specify a cabinet height
-    // then the default height is used.
-	if (cabinetHeight == 0_ru)
-        cabinetHeight = 20_ru;
+	else
+        // No configuration file specified, create a default cabinet
+		// configuration. The default cabinet height is 20 rack units.
+		cabinet = make_unique<Cabinet> (H950Config {});
 
 	// One rack unit in a cabinet is 19" wide with a height of 1.75 inches. The
 	// aspect ratio of a cabinet therefore is 19 / 1.75.
@@ -98,7 +96,7 @@ try
     // which can be tranformed to:
     // pixelsPerRackUnit = windowWidth / cabinetRatio
 	const double pixelsPerRackUnit {windowWidth / cabinetRatio};
-	int windowHeight {static_cast<int> (cabinetHeight * pixelsPerRackUnit)};
+	int windowHeight {static_cast<int> (cabinet->height () * pixelsPerRackUnit)};
 	
 	// Set the window initially hidden as configuring the devices may
 	// throw an exception.
