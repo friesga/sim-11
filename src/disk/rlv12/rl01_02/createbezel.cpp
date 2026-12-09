@@ -11,7 +11,7 @@ using std::to_string;
 using std::unique_ptr;
 using std::make_unique;
 
-void RL01_02::createBezel (Window* window,
+void RL01_02::createBezel (Window* window, Cabinet::Position cabinetPosition,
     const RLUnitConfig& rlUnitConfig)
 {
     unique_ptr<ImageContainer> imageContainer =
@@ -19,7 +19,7 @@ void RL01_02::createBezel (Window* window,
 
     unique_ptr<PanelBuilder> panelBuilder =
         window->createDataPanelBuilder (*imageContainer,
-            rlUnitConfig.cabinetPosition.value (), RLUnitConfig::unitHeight);
+            cabinetPosition, RLUnitConfig::unitHeight);
 
     panelBuilder->createFront ("RL01_front",
         bind (&RL01_02::handleOperatorRequest, this, _1));

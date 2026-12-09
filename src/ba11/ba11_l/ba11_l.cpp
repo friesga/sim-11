@@ -25,7 +25,7 @@ BA11_L::BA11_L (Bus* bus, Cabinet* cabinet, Window* window,
 {
     Cabinet::Position cabinetPosition = 
         cabinet->addUnit (ba11lConfig.id, BA11_LConfig::unitHeight);
-    createBezel (ba11lConfig.cabinetPosition.value ());
+    createBezel (cabinetPosition);
 }
 
 // Create the BA11-L panel at the specified position, width and height

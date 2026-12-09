@@ -184,7 +184,8 @@ private:
     Button* writeProtectButton_ {&dummyButton_};
 
     StatusCode configure (const RLUnitConfig& rlUnitConfig);
-    void createBezel (Window* window, const RLUnitConfig& rlUnitConfig);
+    void createBezel (Window* window, Cabinet::Position cabinetPosition,
+        const RLUnitConfig& rlUnitConfig);
     DiskAddress darToDiskAddress (int32_t diskAddress) const;
     void updateHeadPosition (HeadPositionProcedure procedure,
         s32 wordCount, u16 diskAddressRegister);

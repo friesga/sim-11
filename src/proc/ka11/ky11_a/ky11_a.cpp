@@ -24,14 +24,14 @@ KY11_A::KY11_A (Bus* bus, Interfaces::CpuController* cpuController,
     unique_ptr<ImageContainer> imageContainer =
         make_unique<OpenRasterFile> ("resources/pdp-11_20.ora");
 
-    unique_ptr<PanelBuilder> panelBuilder =
-        window->createDataPanelBuilder (*imageContainer,
-            *ky11_aConfig.cabinetPosition, ky11_aConfig.unitHeight);
-
     Cabinet::Position cabinetPosition = 
         cabinet->addUnit (ky11_aConfig.id, KY11_AConfig::unitHeight);
 
-    createBezel (window, ky11_aConfig, panelBuilder);
+    unique_ptr<PanelBuilder> panelBuilder =
+        window->createDataPanelBuilder (*imageContainer,
+            cabinetPosition, ky11_aConfig.unitHeight);
+
+    createBezel (window, panelBuilder);
 
     switchRegister_ = make_unique<SwitchRegister> (panelBuilder);
     addressRegister_ = make_unique<AddressRegister> (panelBuilder);
@@ -47,8 +47,7 @@ KY11_A::KY11_A (Bus* bus, Interfaces::CpuController* cpuController,
     audioPlayer_ = audioSystem->createPlayer ("resources/pdp-11_20 audio.zip");
 }
 
-void KY11_A::createBezel (Window* window, const KY11_AConfig& ky11_aConfig,
-    unique_ptr<PanelBuilder>& panelBuilder)
+void KY11_A::createBezel (Window* window, unique_ptr<PanelBuilder>& panelBuilder)
 {
     panelBuilder->createFront ("panel");
 

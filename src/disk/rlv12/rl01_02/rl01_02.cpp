@@ -52,7 +52,7 @@ StatusCode RL01_02::init (const RLUnitConfig& rlUnitConfig, Cabinet* cabinet,
     {
         Cabinet::Position cabinetPosition = 
             cabinet->addUnit (rlUnitConfig.id, RLUnitConfig::unitHeight);
-        createBezel (window, rlUnitConfig);
+        createBezel (window, cabinetPosition, rlUnitConfig);
     }
 
     running_ = true;

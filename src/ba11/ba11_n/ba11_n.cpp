@@ -25,7 +25,7 @@ BA11_N::BA11_N (Bus* bus, Cabinet* cabinet,Window *window,
 {
     Cabinet::Position cabinetPosition = 
         cabinet->addUnit (ba11_nConfig.id, BA11_NConfig::unitHeight);
-    createBezel (ba11_nConfig.cabinetPosition.value ());
+    createBezel (cabinetPosition);
 }
 
 // Destructor

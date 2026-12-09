@@ -122,8 +122,7 @@ private:
     Button::State enableHaltSwitchState_ {Button::TwoPositionsState::Down};
     HaltEnablePosition currentHaltEnablePosition_ {HaltEnablePosition::Halt};
 
-    void createBezel (Window* window, const KY11_AConfig& ky11_aConfig,
-        unique_ptr<PanelBuilder>& panelBuilder);
+    void createBezel (Window* window, unique_ptr<PanelBuilder>& panelBuilder);
 
     void BPOKReceiver (bool signalValue);
     void SRUNReceiver (bool signalValue);
