@@ -78,7 +78,8 @@ public:
     void setSeekIncomplete ();
     void waitForSeekComplete ();
     void resetDriveError ();
-    StatusCode init (const RLUnitConfig& rlUnitConfig, Window* window = nullptr);
+    StatusCode init (const RLUnitConfig& rlUnitConfig, Cabinet* cabinet,
+        Window* window = nullptr);
     bool cartridgeLoaded ();
 
 private:

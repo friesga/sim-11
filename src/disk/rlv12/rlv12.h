@@ -35,13 +35,13 @@ public:
     RLV12 (Bus* bus, Window* window,
         const CartridgeHandlerFactory cartridgeHandlerFactory,
         const RLConfig& rlConfig);
-    RLV12 (Bus* bus, Window* window,
+    RLV12 (Bus* bus, Cabinet* cabinet, Window* window,
         const CartridgeHandlerFactory cartridgeHandlerFactory,
         const RL11Config& rl11Config);
-    RLV12 (Bus* bus, Window* window,
+    RLV12 (Bus* bus, Cabinet* cabinet, Window* window,
         const CartridgeHandlerFactory cartridgeHandlerFactory,
         const RLV11Config& rlv11Config);
-    RLV12 (Bus* bus, Window* window,
+    RLV12 (Bus* bus, Cabinet* cabinet, Window* window,
         const CartridgeHandlerFactory cartridgeHandlerFactory,
         const RLV12Config& rlv12Config);
     ~RLV12 ();
@@ -141,7 +141,8 @@ private:
         const RLConfig& rlConfig);
     void createUnits (size_t numUnits,
         const CartridgeHandlerFactory cartridgeHandlerFactory);
-    void configureUnits (Window* window, const RLConfig& rlConfig);
+    void configureUnits (Cabinet* cabinet, Window* window,
+        const RLConfig& rlConfig);
     u16 calcCRC (int const wc, u16 const* data);
     void setDone (RL01_02* unit, u16 status);
     u16 getStatusCmd (RL01_02* unit);

@@ -39,25 +39,25 @@ RLV12::RLV12 (Bus* bus, Window* window,
     init (bus, window, cartridgeHandlerFactory, rlConfig);
 }
 
-RLV12::RLV12 (Bus* bus, Window* window,
+RLV12::RLV12 (Bus* bus, Cabinet* cabinet, Window* window,
     const CartridgeHandlerFactory cartridgeHandlerFactory,
     const RL11Config& rl11Config)
 {
     rlType_ = RLV12const::RLType::RL11;
     init (bus, window, cartridgeHandlerFactory, rl11Config.common);
-    configureUnits (window, rl11Config.common);
+    configureUnits (cabinet, window, rl11Config.common);
 }
 
-RLV12::RLV12 (Bus* bus, Window* window,
+RLV12::RLV12 (Bus* bus, Cabinet* cabinet, Window* window,
     const CartridgeHandlerFactory cartridgeHandlerFactory,
     const RLV11Config& rlv11Config)
 {
     rlType_ = RLV12const::RLType::RLV11;
     init (bus, window, cartridgeHandlerFactory, rlv11Config.common);
-    configureUnits (window, rlv11Config.common);
+    configureUnits (cabinet, window, rlv11Config.common);
 }
 
-RLV12::RLV12 (Bus* bus, Window* window, 
+RLV12::RLV12 (Bus* bus, Cabinet* cabinet, Window* window, 
     const CartridgeHandlerFactory cartridgeHandlerFactory,
     const RLV12Config& rlv12Config)
 {
@@ -65,7 +65,7 @@ RLV12::RLV12 (Bus* bus, Window* window,
     rlType_ = RLV12const::RLType::RLV12;
 
     init (bus, window, cartridgeHandlerFactory, rlv12Config.common);
-    configureUnits (window, rlv12Config.common);
+    configureUnits (cabinet, window, rlv12Config.common);
 }
 
 void RLV12::init (Bus* bus, Window* window, 
@@ -105,7 +105,8 @@ void RLV12::createUnits (size_t numUnits,
 	}
 }
 
-void RLV12::configureUnits (Window* window, const RLConfig& rlConfig)
+void RLV12::configureUnits (Cabinet* cabinet, Window* window,
+    const RLConfig& rlConfig)
 {
 	for (size_t unitNumber = 0; 
 		unitNumber < rlConfig.numUnits; ++unitNumber)
@@ -115,7 +116,7 @@ void RLV12::configureUnits (Window* window, const RLConfig& rlConfig)
         if (!rlUnitConfig.has_value ())
             continue;
 
-		if (unit (unitNumber)->init (rlUnitConfig.value (), window) != StatusCode::Success)
+		if (unit (unitNumber)->init (rlUnitConfig.value (), cabinet, window) != StatusCode::Success)
 			throw runtime_error ("Error attaching " + rlUnitConfig->fileName);
 	}
 }

@@ -40,7 +40,8 @@ RL01_02::~RL01_02 ()
 // This function can be called from both the simulator and the unit tests.
 // In the latter case the window pointer is nullptr and no bezel is created.
 //
-StatusCode RL01_02::init (const RLUnitConfig& rlUnitConfig, Window* window)
+StatusCode RL01_02::init (const RLUnitConfig& rlUnitConfig, Cabinet* cabinet,
+    Window* window)
 {
     if (StatusCode status = configure (rlUnitConfig); status != StatusCode::Success)
         return status;
@@ -48,7 +49,11 @@ StatusCode RL01_02::init (const RLUnitConfig& rlUnitConfig, Window* window)
     // The bezel has to be created before the state machine is started as it will
     // set the states of buttons and indicators in the bezel.
     if (window != nullptr)
+    {
+        Cabinet::Position cabinetPosition = 
+            cabinet->addUnit (rlUnitConfig.id, RLUnitConfig::unitHeight);
         createBezel (window, rlUnitConfig);
+    }
 
     running_ = true;
     driveThread_ = std::thread (&RL01_02::driveThread, this);

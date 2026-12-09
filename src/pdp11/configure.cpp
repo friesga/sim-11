@@ -109,11 +109,11 @@ void PDP_11::configureQbusSystem (SystemConfig const & systemConfig,
             {throw logic_error ("Should not happen"); },
         [this, window] (RL11Config rl11Config)
             {throw logic_error ("Should not happen"); },
-        [this, window, cartridgeHandlerFactory] (RLV11Config rlv11Config)
-            {busDevices_.emplace_back (new RLV12 (bus_, window,
+        [this, cabinet, window, cartridgeHandlerFactory] (RLV11Config rlv11Config)
+            {busDevices_.emplace_back (new RLV12 (bus_, cabinet, window,
                 cartridgeHandlerFactory, rlv11Config)); },
-        [this, window, cartridgeHandlerFactory] (RLV12Config rlv12Config)
-            {busDevices_.emplace_back (new RLV12 (bus_, window,
+        [this, cabinet, window, cartridgeHandlerFactory] (RLV12Config rlv12Config)
+            {busDevices_.emplace_back (new RLV12 (bus_, cabinet, window,
                 cartridgeHandlerFactory, rlv12Config)); },
         [this, cabinet, window] (BA11_NConfig ba11_nConfig)
             {ba11_n_ = std::make_unique<BA11_N> (bus_, cabinet, window, ba11_nConfig); },
@@ -176,8 +176,8 @@ void PDP_11::configureUnibusSystem (SystemConfig const & systemConfig,
         [this, cabinet, window, audioSystem, cartridgeHandlerFactory] (RK11DConfig rk11dConfig)
             { busDevices_.emplace_back (new RK11D (bus_, cabinet, window, audioSystem,
                 cartridgeHandlerFactory, rk11dConfig)); },
-        [this, window, cartridgeHandlerFactory] (RL11Config rl11Config)
-            { busDevices_.emplace_back (new RLV12 (bus_, window,
+        [this, cabinet, window, cartridgeHandlerFactory] (RL11Config rl11Config)
+            { busDevices_.emplace_back (new RLV12 (bus_, cabinet, window,
                 cartridgeHandlerFactory, rl11Config)); },
         [this, window] (KT24Config kt24Config)
             { kt24_ = new KT24 (bus_, kt24Config); },
