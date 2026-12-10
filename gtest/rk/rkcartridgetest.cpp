@@ -7,6 +7,8 @@
 #include "disk/cartridge/cartridge.h"
 #include "fakecartridgehandler.h"
 #include "diskdrive.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 #include <stdio.h>
@@ -101,6 +103,7 @@ TEST_F (RK11DCartridgeTest, cartridgeIsLoaded)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -112,7 +115,7 @@ TEST_F (RK11DCartridgeTest, cartridgeIsLoaded)
     FILE* file = std::fopen ("scratch.img", "wb+");
     EXPECT_TRUE (file != nullptr);
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     powerOn (rk11dDevice->unit (0));
@@ -130,6 +133,7 @@ TEST_F (RK11DCartridgeTest, cartridgeCanBeLoaded)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -137,7 +141,7 @@ TEST_F (RK11DCartridgeTest, cartridgeCanBeLoaded)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     powerOn (rk11dDevice->unit (0));
@@ -165,6 +169,7 @@ TEST_F (RK11DCartridgeTest, nonExistingFileThrows)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -174,7 +179,7 @@ TEST_F (RK11DCartridgeTest, nonExistingFileThrows)
 
     try
     {
-        RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+        RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
             rk11dConfig);
         FAIL ();
     }
@@ -196,6 +201,7 @@ TEST_F (RK11DCartridgeTest, cartridgeCannotBeLoaded)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -203,7 +209,7 @@ TEST_F (RK11DCartridgeTest, cartridgeCannotBeLoaded)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     powerOn (rk11dDevice->unit (0));
@@ -219,6 +225,7 @@ TEST_F (RK11DCartridgeTest, loadCartridgeFails)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -230,7 +237,7 @@ TEST_F (RK11DCartridgeTest, loadCartridgeFails)
     FILE* file = std::fopen ("scratch.img", "wb+");
     EXPECT_TRUE (file != nullptr);
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     powerOn (rk11dDevice->unit (0));
@@ -251,6 +258,7 @@ TEST_F (RK11DCartridgeTest, cartridgeCanNotBeUnloaded)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};    
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -262,7 +270,7 @@ TEST_F (RK11DCartridgeTest, cartridgeCanNotBeUnloaded)
     FILE* file = std::fopen ("scratch.img", "wb+");
     EXPECT_TRUE (file != nullptr);
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     powerOn (rk11dDevice->unit (0));

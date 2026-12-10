@@ -3,6 +3,8 @@
 #include "disk/rlv12/rlv12.h"
 #include "cmdlineoptions/cmdlineoptions.h"
 #include "chrono/simulatorclock/simulatorclock.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 #include <chrono>
@@ -61,6 +63,7 @@ protected:
 
     // Create bus structure, an RLV12 device and install the device
     Qbus bus;
+    Cabinet cabinet {H950Config {}};
     MSV11D *msv11 = new MSV11D (&bus);
     RLV12 *rlv12Device  = new RLV12 (&bus);
 
@@ -99,7 +102,7 @@ TEST_F (RLV12ReadDataWithoutHeaderCheckTest, readDataWithoutHeaderCheckSucceeds)
     });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Clear errors and volume check condition

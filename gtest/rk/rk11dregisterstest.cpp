@@ -4,6 +4,8 @@
 #include "chrono/simulatorclock/simulatorclock.h"
 #include "../fakesdl/audio/fakeaudiosystem/fakeaudiosystem.h"
 #include "fakecartridgehandler.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 #include <chrono>
@@ -84,6 +86,7 @@ TEST_F (RK11DRegistersTest, controllerIsResponsibleForDefaultAddress)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -91,7 +94,7 @@ TEST_F (RK11DRegistersTest, controllerIsResponsibleForDefaultAddress)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     // Check that the controller is responsible for its base address
@@ -113,6 +116,7 @@ TEST_F (RK11DRegistersTest, registersInitialised)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -120,7 +124,7 @@ TEST_F (RK11DRegistersTest, registersInitialised)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->read (BusAddress {RKER}), 0);
@@ -137,6 +141,7 @@ TEST_F (RK11DRegistersTest, rdyRemainsSet)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -144,7 +149,7 @@ TEST_F (RK11DRegistersTest, rdyRemainsSet)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->read (BusAddress {RKCS}), RKCS_RDY);
@@ -162,6 +167,7 @@ TEST_F (RK11DRegistersTest, exbBitIsReadWrite)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -169,7 +175,7 @@ TEST_F (RK11DRegistersTest, exbBitIsReadWrite)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->read (BusAddress {RKCS}), RKCS_RDY);
@@ -187,6 +193,7 @@ TEST_F (RK11DRegistersTest, rkmrReadsAsZero)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -194,7 +201,7 @@ TEST_F (RK11DRegistersTest, rkmrReadsAsZero)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->read (BusAddress {RKMR}), 0);
@@ -207,6 +214,7 @@ TEST_F (RK11DRegistersTest, rkmrCanBeWritten)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -214,7 +222,7 @@ TEST_F (RK11DRegistersTest, rkmrCanBeWritten)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->writeWord (BusAddress {RKMR}, 0177777),
@@ -231,6 +239,7 @@ TEST_F (RK11DRegistersTest, controlResetFunction)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -238,7 +247,7 @@ TEST_F (RK11DRegistersTest, controlResetFunction)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->writeWord (BusAddress {RKWC}, 0177777),
@@ -269,6 +278,7 @@ TEST_F (RK11DRegistersTest, nonExistingDriveReturnsError)
     RK11DConfig rk11dConfig {};
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -276,7 +286,7 @@ TEST_F (RK11DRegistersTest, nonExistingDriveReturnsError)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     EXPECT_EQ (rk11dDevice->writeWord (BusAddress {RKCS}, RKCS_OPERATION (DriveReset) | RKCS_GO),
@@ -362,6 +372,7 @@ TEST_F (RK11DRegistersTest, sectorCounterIsIncremented)
 
     Unibus bus;
     FakeAudioSystem fakeAudioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -369,7 +380,7 @@ TEST_F (RK11DRegistersTest, sectorCounterIsIncremented)
 		return std::make_unique<FakeCartridgeHandler> (drive);
 	};
 
-    RK11D* rk11dDevice = new RK11D (&bus, nullptr, &fakeAudioSystem, factory,
+    RK11D* rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &fakeAudioSystem, factory,
         rk11dConfig);
 
     // Start at time point 0

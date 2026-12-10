@@ -6,6 +6,8 @@
 #include "bus/interruptrequest/interruptrequest.h"
 #include "../fakesdl/audio/fakeaudiosystem/fakeaudiosystem.h"
 #include "fakecartridgehandler.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 #include <chrono>
@@ -67,6 +69,7 @@ protected:
     MS11P ms11p {&bus};
     RK11D* rk11dDevice;
     FakeAudioSystem audioSystem {};
+    Cabinet cabinet {H950Config {}};
 
     // Define a CartridgeHandlerFactory to create a FakeCartridgeHandler
 	CartridgeHandlerFactory factory = [] (DiskDrive* drive)
@@ -95,7 +98,7 @@ protected:
 
         rk11dConfig.numUnits = 2;
 
-        rk11dDevice = new RK11D (&bus, nullptr, &audioSystem, factory, rk11dConfig);
+        rk11dDevice = new RK11D (&bus, &cabinet, nullptr, &audioSystem, factory, rk11dConfig);
 
         // Create a minimal system, consisting of just the bus, memory
         // and the RK11-D/RK05 to be tested.

@@ -1,6 +1,8 @@
 #include "pdp11/pdp11.h"
 #include "disk/rlv12/rlv12.h"
 #include "cmdlineoptions/cmdlineoptions.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 
@@ -22,6 +24,7 @@ class RLV12AttachTest : public ::testing::Test
 protected:
     // Create bus structure, an RLV12 device and install the device
     Qbus bus;
+    Cabinet cabinet {H950Config {}};
     RLV12 *rlv12Device = new RLV12 (&bus);
 
     void SetUp() override
@@ -41,7 +44,7 @@ TEST_F (RLV12AttachTest, attachReturnsOpenError)
         .writeProtect = false
     });
  
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::OpenError);
 }
 
@@ -59,7 +62,7 @@ TEST_F (RLV12AttachTest, attachCreatesNewFile)
     remove (fileName);
 
     // This creates a file in the default directory (out\build\<config>)
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {attachCreatesNewFileConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {attachCreatesNewFileConfig}, &cabinet),
         StatusCode::Success);
 }
 
@@ -73,7 +76,7 @@ TEST_F (RLV12AttachTest, attachOpensReadOnly)
         .writeProtect = true
     });
 
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {attachOpensReadOnlyConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {attachOpensReadOnlyConfig}, &cabinet),
         StatusCode::Success);
 }
 
@@ -85,6 +88,6 @@ TEST_F (RLV12AttachTest, existingFileIsOverwritten)
         .fileName = "rl02.dsk"
     });
 
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {existingFileIsOverwrittenConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {existingFileIsOverwrittenConfig}, &cabinet),
         StatusCode::Success);
 }

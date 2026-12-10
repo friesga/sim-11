@@ -11,6 +11,7 @@
 #include "../fakesdl/video/fakewindow/fakewindow.h"
 #include "../fakesdl/audio/fakeaudiosystem/fakeaudiosystem.h"
 #include "mem/ms11p/ms11p.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 
@@ -27,8 +28,9 @@ protected:
         PseudoHaltMode, BasicProcessorExceptionHandler> cpuController {&bus, &cpuData, &mmu};
     FakeWindow window {};
     FakeAudioSystem audioSystem {};
+    Cabinet cabinet {H950Config {}};
 
-    KY11_A ky11a {&bus, &cpuController, &window, &audioSystem,
+    KY11_A ky11a {&bus, &cpuController, &cabinet, &window, &audioSystem,
         KY11_AConfig {"", Cabinet::Position {0,0}}};
     KA11MachineState machineState {&bus, &cpuData, &cpuController, &mmu, ky11a};
 

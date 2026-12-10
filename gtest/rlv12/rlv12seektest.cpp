@@ -3,6 +3,8 @@
 #include "disk/rlv12/rlv12.h"
 #include "cmdlineoptions/cmdlineoptions.h"
 #include "chrono/simulatorclock/simulatorclock.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 #include <chrono>
@@ -104,7 +106,7 @@ TEST_F (RLV12SeekTest, seekSucceeds)
     });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {seekSucceedsConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {seekSucceedsConfig}, &cabinet),
         StatusCode::Success);
 
     // Clear errors and volume check condition
@@ -175,9 +177,9 @@ TEST_F (RLV12SeekTest, parallelSeeksSucceed)
     });
 
     // Attach a new disk to unit 0 and unit 1
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {parallelSeeksSucceedConfig0}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {parallelSeeksSucceedConfig0}, &cabinet),
         StatusCode::Success);
-    ASSERT_EQ (rlv12Device->unit (1)->init (RLUnitConfig {parallelSeeksSucceedConfig1}),
+    ASSERT_EQ (rlv12Device->unit (1)->init (RLUnitConfig {parallelSeeksSucceedConfig1}, &cabinet),
         StatusCode::Success);
 
     // Clear errors and volume check condition for both units
@@ -259,7 +261,7 @@ TEST_F (RLV12SeekTest, seekOnBusyDriveAccepted)
     });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {seekOnBusyDriveAcceptedConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {seekOnBusyDriveAcceptedConfig}, &cabinet),
         StatusCode::Success);
 
     // Clear errors and volume check condition
@@ -328,7 +330,7 @@ TEST_F (RLV12SeekTest, readHeaderAfterSeekSucceeds)
     });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Clear errors and volume check condition

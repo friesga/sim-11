@@ -20,8 +20,7 @@ class BA11_LProcessor : public DeviceConfigProcessor
 
 	map<string, Process> valueProcessors =
 	{
-		{"cabinet", &BA11_LProcessor::processCabinet},
-		{"id", &BA11_LProcessor::processId},
+		{"id", &BA11_LProcessor::processId}
 	};
 
 	void processValue (iniparser::Section::ValueIterator valueIterator) override;

@@ -2,6 +2,8 @@
 #include "mem/msv11d/msv11d.h"
 #include "disk/rlv12/rlv12.h"
 #include "cmdlineoptions/cmdlineoptions.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 
@@ -47,6 +49,7 @@ protected:
 
     // Create bus structure, an RLV12 device and install the device
     Qbus bus;
+    Cabinet cabinet {H950Config {}};
     MSV11D *msv11 = new MSV11D (&bus);
     RLV12 *rlv12Device = new RLV12 (&bus);
 
@@ -117,7 +120,7 @@ TEST_F (RLV12GetStatusTest, resetSucceeds)
     });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the controller is ready to perform an operation (the drive
@@ -160,7 +163,7 @@ TEST_F (RLV12GetStatusTest, drive3CanBeSelected)
     });
 
     // Attach a new disk to unit 3
-    ASSERT_EQ (rlv12Device->unit (3)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (3)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the controller is ready to perform an operation (the drive
@@ -204,7 +207,7 @@ TEST_F (RLV12GetStatusTest, rl01CorrectlyIndicated)
         });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the controller is ready to perform an operation (the drive
@@ -241,7 +244,7 @@ TEST_F (RLV12GetStatusTest, rl02CorrectlyIndicated)
         });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the controller is ready to perform an operation (the drive
@@ -279,7 +282,7 @@ TEST_F (RLV12GetStatusTest, writeProtectOffCorrectlyIndicated)
         });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the controller is ready to perform an operation (the drive

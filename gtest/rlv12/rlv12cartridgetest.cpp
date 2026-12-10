@@ -4,6 +4,8 @@
 #include "chrono/simulatorclock/simulatorclock.h"
 #include "disk/cartridge/cartridge.h"
 #include "diskdrive.h"
+#include "cabinet/cabinet.h"
+#include "configdata/h950/h950config/h950config.h"
 
 #include <gtest/gtest.h>
 #include <stdio.h>
@@ -57,6 +59,7 @@ protected:
 
     // Create bus structure, an RLV12 device and install the device
     Qbus bus;
+    Cabinet cabinet {H950Config {}};
     MSV11D* msv11 = new MSV11D (&bus);
     RLV12* rlv12Device = new RLV12 (&bus);
 
@@ -182,7 +185,7 @@ TEST_F (RLV12CartridgeTest, cartridgeCanBeUnLoaded)
     rlUnitConfig.spinUpTime = 10;
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the drive reports a cartridge is loaded
@@ -208,7 +211,7 @@ TEST_F (RLV12CartridgeTest, unloadCartridgeFails)
     });
 
     // Attach a new disk to unit 0
-    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}),
+    ASSERT_EQ (rlv12Device->unit (0)->init (RLUnitConfig {rlUnitConfig}, &cabinet),
         StatusCode::Success);
 
     // Verify the drive reports a cartridge is loaded
