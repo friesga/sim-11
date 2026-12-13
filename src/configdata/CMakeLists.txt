@@ -43,6 +43,7 @@ set (CONFIGURATOR_SRCS
     consistencychecker/checkkdf11bconsistency.cpp
     consistencychecker/checkcabinetconsistency.cpp
     consistencychecker/checkromdeviceconsistency.cpp
+    cabinetmount/cabinetmount.cpp
     h950/h950processor/h950processor.cpp
     cabinetkeyprocessor/cabinetkeyprocessor.cpp)
 

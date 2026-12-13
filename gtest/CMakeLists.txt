@@ -8,6 +8,7 @@ set (GTEST_SRCS
     asynctimertest.cpp
     bitfieldtest.cpp
     cabinettest.cpp
+    cabinet/cabinetmounttest.cpp
     cmdlineoptionstest.cpp
     threadsafeprioqueuetest.cpp
     threadsafecontainertest.cpp
