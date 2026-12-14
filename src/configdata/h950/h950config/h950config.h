@@ -2,6 +2,7 @@
 #define _H950CONFIG_H_
 
 #include "rackunit.h"
+#include "configdata/cabinetmount/cabinetmount.h"
 
 #include <vector>
 #include <string>
@@ -10,10 +11,9 @@
 // rack has a height of 42 rack units, but for the time being we consider it
 // having a configurable height.
 //
-struct H950Config : public DeviceType<BusType::None>
+struct H950Config : public DeviceType<BusType::None>, public CabinetMount
 {
     RackUnit cabinetHeight {0_ru};
-    std::vector<std::string> units_ {};
 };
 
 #endif // _H950CONFIG_H_

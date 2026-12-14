@@ -3,6 +3,7 @@
 
 #include "devicetype.h"
 #include "cabinet/cabinet.h"
+#include "configdata/cabinetmount/cabinetmount.h"
 
 #include <optional>
 
@@ -16,9 +17,9 @@ using std::nullopt;
 // with an -11/24-specific front panel.
 // (Source: https://gunkies.org/wiki/BA11-L_mounting_box)
 //
-struct BA11_LConfig : public DeviceType<BusType::Unibus>
+struct BA11_LConfig : public DeviceType<BusType::Unibus>, CabinetMount
 {
-    BA11_LConfig () = default;
+    BA11_LConfig ();
     BA11_LConfig (Cabinet::Position cabinetPosition);
 
     optional<Cabinet::Position> cabinetPosition {nullopt};

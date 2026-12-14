@@ -25,7 +25,7 @@
 class CabinetMount
 {
 public:
-    CabinetMount ();
+    static void reset ();
     void mountDevice (std::string deviceId, RackUnit unitHeight);
     void addRanking (std::vector<std::string> ranking);
     RackUnit position (std::string deviceId);
@@ -40,6 +40,8 @@ private:
         size_t rank {0};
         RackUnit position {0_ru};
     };
+
+    static const size_t NoRanking {999};
 
     void calculatePositions ();
     size_t getRank (const std::string& deviceId);

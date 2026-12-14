@@ -1,0 +1,37 @@
+#include "configdata/systemconfig/systemconfig.h"
+#include "configdata/iniprocessor/iniprocessor.h"
+#include "configdata/deviceconfig/deviceconfig.h"
+#include "configdata/ba11/ba11l/ba11lconfig/ba11lconfig.h"
+#include "rackunit.h"
+
+#include <fstream>	
+#include <gtest/gtest.h>
+
+
+TEST (CabinetConfigTest, cabinetPositionIsCalculated)
+{
+	iniparser::File ft;
+	std::stringstream stream;
+	stream << "[H950]\n"
+		"units = BA11-L\n"
+		"[BA11-L]\n"
+		"cabinet = 0/0\n"
+		"[BA11-N]\n"
+		"cabinet = 0/0\n";
+	stream >> ft;
+
+	IniProcessor iniProcessor;
+	EXPECT_NO_THROW (iniProcessor.process (ft));
+
+	SystemConfig systemConfig =
+		iniProcessor.getSystemConfig ();
+
+	// The only device type in this testset is the BA11-N so if that's
+	// not correct the following tests will fail too.
+	ASSERT_TRUE (holds_alternative<BA11_LConfig> (systemConfig[0]));
+
+	// The device's type is BA11_N so the configuration is a BA11_NConfig object
+	BA11_LConfig ba11_lConfig = get<BA11_LConfig> (systemConfig[0]);
+
+	EXPECT_TRUE (ba11_lConfig.position ("BA11-L") == 3_ru);
+}

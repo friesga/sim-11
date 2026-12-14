@@ -38,5 +38,5 @@ void H950Processor::processHeight (iniparser::Value value)
 
 void H950Processor::processUnits (iniparser::Value value)
 {
-	h950Config.units_ = value.asArray ().toVector<string> ();
+	h950Config.addRanking (value.asArray ().toVector<string> ());
 }

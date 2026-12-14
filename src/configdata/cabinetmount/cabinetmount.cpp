@@ -6,10 +6,11 @@ using std::ranges::sort;
 using std::vector;
 using std::string;
 
-// As the mountedDevices_ and ranking_ vectors are static they have to be
-// cleared explcicitly, at least for the correct execution of the unit tests.
+// The reset() function is added for use in the unit tests. As the
+// mountedDevices_ and ranking_ vectors are static they have to be cleared
+// explcicitly in between unit tests.
 //
-CabinetMount::CabinetMount ()
+void CabinetMount::reset ()
 {
     mountedDevices_.clear ();
     ranking_.clear ();
@@ -34,10 +35,10 @@ size_t CabinetMount::getRank (const string& deviceId)
     for (size_t index = 0; index < ranking_.size (); ++index)
     {
         if (ranking_[index] == deviceId)
-            return index + 1;
+            return index;
     }
 
-    return 0;
+    return NoRanking;
 }
 
 void CabinetMount::addRanking (vector<string> ranking)
@@ -65,9 +66,9 @@ void CabinetMount::calculatePositions ()
 
     int previousTopPosition {0};
 
+    // First calculate the position of the ranked devices
     for (DeviceMount& device : mountedDevices_)
     {
-
         device.position = previousTopPosition + device.height;
         previousTopPosition = device.position;
     }

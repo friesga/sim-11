@@ -3,6 +3,7 @@
 
 #include "devicetype.h"
 #include "cabinet/cabinet.h"
+#include "configdata/cabinetmount/cabinetmount.h"
 
 #include <memory>
 
@@ -11,9 +12,9 @@
 using std::optional;
 using std::nullopt;
 
-struct BA11_NConfig : public DeviceType<BusType::QBus>
+struct BA11_NConfig : public DeviceType<BusType::QBus>, CabinetMount
 {
-    BA11_NConfig () = default;
+    BA11_NConfig ();
     BA11_NConfig (Cabinet::Position cabinetPosition);
 
     // Definition of the available front cover logo's. The logo has no

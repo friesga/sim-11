@@ -9,6 +9,7 @@ set (GTEST_SRCS
     bitfieldtest.cpp
     cabinettest.cpp
     cabinet/cabinetmounttest.cpp
+    cabinet/cabinetconfigtest.cpp
     cmdlineoptionstest.cpp
     threadsafeprioqueuetest.cpp
     threadsafecontainertest.cpp

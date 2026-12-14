@@ -2,7 +2,16 @@
 
 #include <gtest/gtest.h>
 
-TEST (CabinetMountTest, positionsAreCalculatedWithHeightFirst)
+class CabinetMountTest : public testing::Test
+{
+protected:
+    void SetUp() override
+    {
+        CabinetMount::reset ();
+    }
+};
+
+TEST_F (CabinetMountTest, positionsAreCalculatedWithHeightFirst)
 {
     CabinetMount cabinetMount {};
 
@@ -17,7 +26,7 @@ TEST (CabinetMountTest, positionsAreCalculatedWithHeightFirst)
     EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
 }
 
-TEST (CabinetMountTest, positionsAreCalculatedWithRankingFirst)
+TEST_F (CabinetMountTest, positionsAreCalculatedWithRankingFirst)
 {
     CabinetMount cabinetMount {};
 
@@ -32,7 +41,7 @@ TEST (CabinetMountTest, positionsAreCalculatedWithRankingFirst)
     EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
 }
 
-TEST (CabinetMountTest, positionsAreCalculatedWithMountOrderReversed)
+TEST_F (CabinetMountTest, positionsAreCalculatedWithMountOrderReversed)
 {
     CabinetMount cabinetMount {};
 
@@ -40,19 +49,6 @@ TEST (CabinetMountTest, positionsAreCalculatedWithMountOrderReversed)
 
     cabinetMount.mountDevice ("device3", 7_ru);
     cabinetMount.mountDevice ("device2", 5_ru);
-    cabinetMount.mountDevice ("device1", 3_ru);
-    
-    EXPECT_TRUE (cabinetMount.position ("device1") == 3_ru);
-    EXPECT_TRUE (cabinetMount.position ("device2") == 8_ru);
-    EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
-}
-
-TEST (CabinetMountTest, positionsAreCalculatedWithOrderMixed)
-{
-    CabinetMount cabinetMount {};
-    cabinetMount.mountDevice ("device3", 7_ru);
-    cabinetMount.mountDevice ("device2", 5_ru);
-    cabinetMount.addRanking ({"device1", "device2", "device3"});
     cabinetMount.mountDevice ("device1", 3_ru);
     
     EXPECT_TRUE (cabinetMount.position ("device1") == 3_ru);
@@ -60,7 +56,20 @@ TEST (CabinetMountTest, positionsAreCalculatedWithOrderMixed)
     EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
 }
 
-TEST (CabinetMountTest, noRankingSpecified)
+TEST_F (CabinetMountTest, positionsAreCalculatedWithOrderMixed)
+{
+    CabinetMount cabinetMount {};
+    cabinetMount.mountDevice ("device3", 7_ru);
+    cabinetMount.mountDevice ("device2", 5_ru);
+    cabinetMount.addRanking ({"device1", "device2", "device3"});
+    cabinetMount.mountDevice ("device1", 3_ru);
+    
+    EXPECT_TRUE (cabinetMount.position ("device1") == 3_ru);
+    EXPECT_TRUE (cabinetMount.position ("device2") == 8_ru);
+    EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
+}
+
+TEST_F (CabinetMountTest, noRankingSpecified)
 {
     CabinetMount cabinetMount {};
 
@@ -73,4 +82,17 @@ TEST (CabinetMountTest, noRankingSpecified)
     EXPECT_TRUE (cabinetMount.position ("device1") == 3_ru);
     EXPECT_TRUE (cabinetMount.position ("device2") == 8_ru);
     EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
+}
+
+TEST_F (CabinetMountTest, unRankedDevicesArePositionedLast)
+{
+    CabinetMount cabinetMount {};
+
+    cabinetMount.addRanking ({"device1"});
+
+    cabinetMount.mountDevice ("device2", 5_ru);
+    cabinetMount.mountDevice ("device1", 3_ru);
+    
+    EXPECT_TRUE (cabinetMount.position ("device1") == 3_ru);
+    EXPECT_TRUE (cabinetMount.position ("device2") == 8_ru);
 }
