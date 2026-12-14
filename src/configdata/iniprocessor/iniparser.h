@@ -760,7 +760,7 @@ namespace iniparser
                     preesc--;
             }
         }
-        template<class T> std::vector<T> ToVector() const
+        template<class T> std::vector<T> toVector() const
         {
             std::vector<T> ret;
             if (!_val.isValid())
@@ -769,7 +769,7 @@ namespace iniparser
                 ret.push_back(_val->at(i).asT<T>());
             return ret;
         }
-        template<class T> void FromVector(const std::vector<T>& vect)
+        template<class T> void fromVector(const std::vector<T>& vect)
         {
             _val.copy();
             _val->clear();
