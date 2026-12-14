@@ -6,6 +6,15 @@ using std::ranges::sort;
 using std::vector;
 using std::string;
 
+// As the mountedDevices_ and ranking_ vectors are static they have to be
+// cleared explcicitly, at least for the correct execution of the unit tests.
+//
+CabinetMount::CabinetMount ()
+{
+    mountedDevices_.clear ();
+    ranking_.clear ();
+}
+
 void CabinetMount::mountDevice (std::string deviceId, RackUnit unitHeight)
 {
     mountedDevices_.push_back (DeviceMount {deviceId, unitHeight,
