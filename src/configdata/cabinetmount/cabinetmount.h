@@ -9,25 +9,29 @@
 // The class CabinetMount is a base class for DeviceConfig classes, allowing
 // them to add and retrieve cabinet mount information.
 //
-// The composition of the cabinet mount information is performed in two steps:
-// first the config processors add DeviceMount information, consisting of
-// the deviceId and the height of the unit. After all config processors
-// have added their device mount information, the unit order as specified
-// in the cabinet units key is added and the unit positions are
-// calculated. The position of a device can then be retrieved with the
-// device id.
-//
+// The position of a device in a cabinet is calculated from the information
+// in two sources: the ranking of the devices (as an array of device names
+// from bottom to top) in the cabinet configuration and the height of each
+// device. The height of the device is specified during the processing of the
+// device configuration.
+// 
+// The class is defined in such a way that the order of addition of ranking
+// and devices is insignificant. The position of the devices is (as far as
+// possible) (re)calculated after each addition. This leads to overhead during
+// the processing of the configurations, but this way the class is
+// independent of the order of the sections in the configuration file and the
+// implementation of the section processors.
+// 
 class CabinetMount
 {
 public:
-    void addCabinetMount (std::string deviceId, RackUnit unitHeight);
-    void addRank (std::string, size_t rank);
-    void calculatePositions ();
+    void mountDevice (std::string deviceId, RackUnit unitHeight);
+    void addRanking (std::vector<std::string> ranking);
     RackUnit position (std::string deviceId);
 
 private:
     // Note that the order of the struct members depends on the 
-    // addCabinetMount() function.
+    // mountDevice() function.
     struct DeviceMount
     {
         std::string deviceId {};
@@ -36,9 +40,13 @@ private:
         RackUnit position {0_ru};
     };
 
-    // The cabinetMounts_ vector holds the cabinet mount information for
+    void calculatePositions ();
+    size_t getRank (const std::string& deviceId);
+
+    // The mountedDevices_ vector holds the cabinet mount information for
     // all devices and therefore has to be static.
-    inline static std::vector<DeviceMount> cabinetMounts_ {};
+    inline static std::vector<DeviceMount> mountedDevices_ {};
+    inline static std::vector<std::string> ranking_ {};
 };
 
 #endif // _CABINETMOUNT_H_

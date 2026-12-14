@@ -6,17 +6,14 @@ TEST (CabinetMountTest, positionsAreCalculated)
 {
     CabinetMount cabinetMount {};
 
-    cabinetMount.addCabinetMount ("device1", 3_ru);
-    cabinetMount.addCabinetMount ("device2", 5_ru);
-    cabinetMount.addCabinetMount ("device3", 7_ru);
+    cabinetMount.mountDevice ("device1", 3_ru);
+    cabinetMount.mountDevice ("device2", 5_ru);
+    cabinetMount.mountDevice ("device3", 7_ru);
 
-    cabinetMount.addRank ("device1", 0);
-    cabinetMount.addRank ("device2", 1);
-    cabinetMount.addRank ("device3", 2);
-
-    cabinetMount.calculatePositions ();
+    cabinetMount.addRanking ({"device1", "device2", "device3"});
 
     EXPECT_TRUE (cabinetMount.position ("device1") == 3_ru);
     EXPECT_TRUE (cabinetMount.position ("device2") == 8_ru);
     EXPECT_TRUE (cabinetMount.position ("device3") == 15_ru);
 }
+

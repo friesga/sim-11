@@ -35,3 +35,8 @@ void H950Processor::processHeight (iniparser::Value value)
 		throw std::invalid_argument {"Invalid height in H950 section: " + value.asString ()};
 	}
 }
+
+void H950Processor::processUnits (iniparser::Value value)
+{
+	h950Config.units_ = value.asArray ().toVector<string> ();
+}

@@ -49,7 +49,7 @@ void M9312Processor::processDiagnosticROM (iniparser::Value value)
 
 void M9312Processor::processBootROMs (iniparser::Value value)
 {
-    vector<string> specifiedROMs = value.asArray ().ToVector<string> ();
+    vector<string> specifiedROMs = value.asArray ().toVector<string> ();
 
     if (specifiedROMs.size () > 4)
         throw invalid_argument {sectionName () + " can have at most four boot ROMs"};

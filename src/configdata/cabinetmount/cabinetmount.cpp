@@ -3,22 +3,42 @@
 #include <algorithm>
 
 using std::ranges::sort;
+using std::vector;
+using std::string;
 
-void CabinetMount::addCabinetMount (std::string deviceId, RackUnit unitHeight)
+void CabinetMount::mountDevice (std::string deviceId, RackUnit unitHeight)
 {
-    cabinetMounts_.push_back (DeviceMount {deviceId, unitHeight});
+    mountedDevices_.push_back (DeviceMount {deviceId, unitHeight,
+        getRank (deviceId)});
+
+    calculatePositions ();
 }
 
-void CabinetMount::addRank (std::string deviceId, size_t rank)
+// This function returns the rank of the specified deviceId in the ranking_
+// vector or zero if no rank is found (e.g. because the ranking vector has
+// not been filled yet). Rankings starts at 1 to be able to discriminate
+// between no-ranking and found rankings.
+size_t CabinetMount::getRank (const string& deviceId)
 {
-    for (DeviceMount& device : cabinetMounts_)
+    // If the ranking_ vector has not been filled yet, the for statement
+    // will immediately fall through and zero will be returned.
+    for (size_t index = 0; index < ranking_.size (); ++index)
     {
-        if (device.deviceId == deviceId)
-        {
-            device.rank = rank;
-            return;
-        }
+        if (ranking_[index] == deviceId)
+            return index + 1;
     }
+
+    return 0;
+}
+
+void CabinetMount::addRanking (vector<string> ranking)
+{
+    ranking_ = ranking;
+
+    for (DeviceMount& device : mountedDevices_)
+        device.rank = getRank (device.deviceId);
+
+    calculatePositions ();
 }
 
 // The positions are calculate in the following process:
@@ -29,14 +49,14 @@ void CabinetMount::addRank (std::string deviceId, size_t rank)
 // changed to the bottom of the device.
 void CabinetMount::calculatePositions ()
 {
-    sort (cabinetMounts_, [] (const DeviceMount &a, const DeviceMount &b)
+    sort (mountedDevices_, [] (const DeviceMount &a, const DeviceMount &b)
     { 
         return a.rank < b.rank; 
     });
 
     int previousTopPosition {0};
 
-    for (DeviceMount& device : cabinetMounts_)
+    for (DeviceMount& device : mountedDevices_)
     {
 
         device.position = previousTopPosition + device.height;
@@ -46,7 +66,7 @@ void CabinetMount::calculatePositions ()
 
 RackUnit CabinetMount::position (std::string deviceId)
 {
-    for (DeviceMount& device : cabinetMounts_)
+    for (DeviceMount& device : mountedDevices_)
     {
         if (device.deviceId == deviceId)
             return device.position;
