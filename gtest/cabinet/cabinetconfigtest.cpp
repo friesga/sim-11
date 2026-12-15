@@ -13,7 +13,8 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 	iniparser::File ft;
 	std::stringstream stream;
 	stream << "[H950]\n"
-		"units = BA11-L, BA11-N, RK05-0\n"
+		"height = 50\n"
+		"units = BA11-L, BA11-N, RK05-0, RL02-0, RL01-1\n"
 		"[BA11-L]\n"
 		"cabinet = 0/0\n"
 		"[BA11-N]\n"
@@ -22,7 +23,15 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 		"units = 1\n"
 		"[RK11-D.RK05]\n"
 		"cabinet = 0/0\n"
-		"unit = 0\n";
+		"unit = 0\n"
+		"[RL11]\n"
+		"units = 2\n"
+		"[RL11.RL02]\n"
+		"unit = 0\n"
+		"cabinet = 0/16\n"
+		"[RL11.RL01]\n"
+		"unit = 1\n"
+		"cabinet = 0/16\n";
 	stream >> ft;
 
 	IniProcessor iniProcessor;
@@ -41,4 +50,6 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 	EXPECT_TRUE (ba11_lConfig.position ("BA11-L") == 3_ru);
 	EXPECT_TRUE (ba11_lConfig.position ("BA11-N") == 6_ru);
 	EXPECT_TRUE (ba11_lConfig.position ("RK05-0") == 12_ru);
+	EXPECT_TRUE (ba11_lConfig.position ("RL02-0") == 18_ru);
+	EXPECT_TRUE (ba11_lConfig.position ("RL01-1") == 24_ru);
 }

@@ -7,6 +7,7 @@
 using std::make_unique;
 using std::move;
 using std::invalid_argument;
+using std::to_string;
 
 RLUnitProcessor::RLUnitProcessor (iniparser::Section* subSection)
 {
@@ -101,6 +102,15 @@ void RLUnitProcessor::checkConsistency ()
 
 	if (rlUnitConfig.fileName.empty () && rlUnitConfig.newFile)
         throw invalid_argument {"File name must be specified for a new file"};
+
+	rlUnitConfig.mountDevice (unitType () + "-" + to_string (rlUnitConfig.unitNumber),
+		rlUnitConfig.unitHeight);
+}
+
+string RLUnitProcessor::unitType ()
+{
+	return (rlUnitConfig.rlUnitType == RLUnitConfig::RLUnitType::RL01) ?
+		"RL01" : "RL02";
 }
 
 void RLUnitProcessor::processSubsection (iniparser::Section *subSection)

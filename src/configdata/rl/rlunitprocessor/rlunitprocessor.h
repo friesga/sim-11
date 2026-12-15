@@ -38,6 +38,7 @@ class RLUnitProcessor : public UnitConfigProcessor
 	void processWriteProtect (iniparser::Value value);
 	void processCabinet (iniparser::Value value);
 	void processSpinUpTime (iniparser::Value value);
+	string unitType ();
 
 public:
 	RLUnitProcessor (iniparser::Section* subSection);

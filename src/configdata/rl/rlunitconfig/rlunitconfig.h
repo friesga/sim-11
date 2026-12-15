@@ -2,6 +2,8 @@
 #define _RLUNITCONFIG_H_
 
 #include "cabinet/cabinet.h"
+#include "configdata/cabinetmount/cabinetmount.h"
+
 
 #include <string>
 #include <optional>
@@ -13,7 +15,7 @@ using std::nullopt;
 struct RLUnitConfigParams;
 
 // Definition of the configuration result of an RL01/02 unit.
-struct RLUnitConfig
+struct RLUnitConfig : CabinetMount
 {
     enum class RLUnitType
 	{
