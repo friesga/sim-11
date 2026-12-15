@@ -31,7 +31,11 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 		"cabinet = 0/16\n"
 		"[RL11.RL01]\n"
 		"unit = 1\n"
-		"cabinet = 0/16\n";
+		"cabinet = 0/16\n"
+		"[KA11]\n"
+		"[KA11.KY11-A]\n"
+		"cabinet = 0/5\n";
+
 	stream >> ft;
 
 	IniProcessor iniProcessor;
@@ -52,4 +56,5 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 	EXPECT_TRUE (ba11_lConfig.position ("RK05-0") == 12_ru);
 	EXPECT_TRUE (ba11_lConfig.position ("RL02-0") == 18_ru);
 	EXPECT_TRUE (ba11_lConfig.position ("RL01-1") == 24_ru);
+	EXPECT_TRUE (ba11_lConfig.position ("KY11-A") == 30_ru);
 }

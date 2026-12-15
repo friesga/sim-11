@@ -3,14 +3,17 @@
 
 #include "cabinet/cabinet.h"
 #include "types.h"
+#include "configdata/cabinetmount/cabinetmount.h"
 
 #include <optional>
 
 using std::optional;
 using std::nullopt;
 
-struct KY11_AConfig
+struct KY11_AConfig : public CabinetMount
 {
+    KY11_AConfig ();
+
     optional<Cabinet::Position> cabinetPosition {nullopt};
     u16 switchRegister {0};
 
