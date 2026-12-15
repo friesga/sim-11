@@ -7,6 +7,7 @@
 using std::make_unique;
 using std::move;
 using std::invalid_argument;
+using std::to_string;
 
 RK05Processor::RK05Processor (iniparser::Section* subSection)
 {
@@ -86,10 +87,15 @@ void RK05Processor::processSpinUpTime (iniparser::Value value)
 
 // Check the consistency of the configuration of a RL unit.  A valid cabinet
 // position has to be specified.
+// This function is called after completion of the processing of the section.
+// All configuration information is now present so we now can mount the
+// device in the cabinet.
 void RK05Processor::checkConsistency ()
 {
 	if (!rk05Config.cabinetPosition.has_value ())
 		throw invalid_argument {"Cabinet position not specified in RK05 section"};
+
+	rk05Config.mountDevice ("RK05-" + to_string (rk05Config.unitNumber), rk05Config.unitHeight);
 }
 
 void RK05Processor::processSubsection (iniparser::Section* subSection)

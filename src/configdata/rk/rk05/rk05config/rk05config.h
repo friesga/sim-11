@@ -3,6 +3,7 @@
 
 #include "cabinet/cabinet.h"
 #include "types.h"
+#include "configdata/cabinetmount/cabinetmount.h"
 
 #include <optional>
 
@@ -12,7 +13,7 @@ using std::nullopt;
 struct RK05ConfigParams;
 
 // Definition of the configuration options of an RK05 unit
-struct RK05Config
+struct RK05Config : public CabinetMount
 {
 	u16 unitNumber {0};
 	optional<Cabinet::Position> cabinetPosition {nullopt};
