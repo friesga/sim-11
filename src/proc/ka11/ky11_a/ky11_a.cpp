@@ -25,7 +25,7 @@ KY11_A::KY11_A (Bus* bus, Interfaces::CpuController* cpuController,
 
     unique_ptr<PanelBuilder> panelBuilder =
         window->createDataPanelBuilder (*imageContainer,
-            *ky11_aConfig.cabinetPosition, ky11_aConfig.unitHeight);
+            ky11_aConfig.position (), ky11_aConfig.unitHeight);
 
     createBezel (window, ky11_aConfig, panelBuilder);
 

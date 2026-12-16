@@ -22,7 +22,7 @@ BA11_N::BA11_N (Bus* bus, Window *window, const BA11_NConfig& ba11_nConfig)
     frontWindow_ {window},
     logo_ {ba11_nConfig.logo}
 {
-    createBezel (ba11_nConfig.cabinetPosition.value ());
+    createBezel (ba11_nConfig.position ());
 }
 
 // Destructor

@@ -17,7 +17,7 @@ void RK05::createBezel (Window* window, const RK05Config& rk05Config)
 
     unique_ptr<PanelBuilder> panelBuilder =
         window->createDataPanelBuilder (*imageContainer,
-            rk05Config.cabinetPosition.value (), RK05Config::unitHeight);
+            rk05Config.position (), RK05Config::unitHeight);
 
     panelBuilder->createFront ("RK05 front",
         bind (&RK05::handleOperatorRequest, this, _1));

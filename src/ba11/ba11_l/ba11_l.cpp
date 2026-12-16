@@ -22,7 +22,7 @@ BA11_L::BA11_L (Bus* bus, Window* window, const BA11_LConfig& ba11lConfig)
     bus_ {bus},
     frontWindow_ {window}
 {
-    createBezel (ba11lConfig.cabinetPosition.value ());
+    createBezel (ba11lConfig.position ());
 }
 
 // Create the BA11-L panel at the specified position, width and height

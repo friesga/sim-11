@@ -19,7 +19,7 @@ void RL01_02::createBezel (Window* window,
 
     unique_ptr<PanelBuilder> panelBuilder =
         window->createDataPanelBuilder (*imageContainer,
-            rlUnitConfig.cabinetPosition.value (), RLUnitConfig::unitHeight);
+            rlUnitConfig.position (), RLUnitConfig::unitHeight);
 
     panelBuilder->createFront ("RL01_front",
         bind (&RL01_02::handleOperatorRequest, this, _1));
