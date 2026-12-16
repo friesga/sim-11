@@ -14,19 +14,9 @@ class BA11_LProcessor : public DeviceConfigProcessor
 {
 	BA11_LConfig ba11_lConfig;
 
-	// Define Process as a pointer to a BDV11Processor member function
-	// with a iniparser::Value argument and returning void.
-	typedef void (BA11_LProcessor::* Process)(iniparser::Value);
-
-	map<string, Process> valueProcessors =
-	{
-		{"cabinet", &BA11_LProcessor::processCabinet},
-	};
-
 	void processValue (iniparser::Section::ValueIterator valueIterator) override;
 	void checkConsistency () override;
 	void processSubsection (iniparser::Section* subSection) override;
-	void processCabinet (iniparser::Value value);
 
 public:
 	DeviceConfig getConfig () override;

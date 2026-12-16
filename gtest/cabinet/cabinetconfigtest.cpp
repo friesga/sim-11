@@ -12,13 +12,16 @@
 
 TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 {
+	// The CabinetMount static vectors have to be cleared to avoid
+	// taking over the effects of a previous test.
+	CabinetMount::reset ();
+
 	iniparser::File ft;
 	std::stringstream stream;
 	stream << "[H950]\n"
 		"height = 50\n"
 		"units = BA11-L, BA11-N, RK05-0, RL02-0, RL01-1\n"
 		"[BA11-L]\n"
-		"cabinet = 0/0\n"
 		"[BA11-N]\n"
 		"cabinet = 0/0\n"
 		"[RK11-D]\n"

@@ -20,9 +20,6 @@ using std::nullopt;
 struct BA11_LConfig : public DeviceType<BusType::Unibus>, CabinetMount
 {
     BA11_LConfig ();
-    BA11_LConfig (Cabinet::Position cabinetPosition);
-
-    optional<Cabinet::Position> cabinetPosition {nullopt};
 
     // The BA11-L has a height of three rack units
     static const RackUnit unitHeight;

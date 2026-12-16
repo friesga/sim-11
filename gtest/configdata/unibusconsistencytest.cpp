@@ -14,8 +14,7 @@ TEST (UnibusConsistencyTest, noProcessorThrows)
 {
 	iniparser::File ft;
 	std::stringstream stream;
-	stream << "[BA11-L]\n"
-		"cabinet = 0/19\n";
+	stream << "[BA11-L]\n";
 	stream >> ft;
 
 	IniProcessor iniProcessor;
