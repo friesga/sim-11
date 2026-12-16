@@ -2,6 +2,7 @@
 #define _CABINETMOUNT_H_
 
 #include "rackunit.h"
+#include "cabinet/cabinet.h"
 
 #include <vector>
 #include <string>
@@ -28,8 +29,8 @@ public:
     static void reset ();
     void mountDevice (std::string deviceId, RackUnit unitHeight);
     void addRanking (std::vector<std::string> ranking);
-    RackUnit position (std::string deviceId);
-    RackUnit position ();
+    RackUnit position (std::string deviceId) const;
+    Cabinet::Position position () const;
 
 private:
     // Note that the order of the struct members depends on the 

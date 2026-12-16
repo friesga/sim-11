@@ -66,7 +66,8 @@ void CabinetMount::calculatePositions ()
         return a.rank < b.rank; 
     });
 
-    int previousTopPosition {0};
+    // Device positions start a rack unit zero
+    int previousTopPosition {-1};
 
     // First calculate the position of the ranked devices
     for (DeviceMount& device : mountedDevices_)
@@ -77,7 +78,7 @@ void CabinetMount::calculatePositions ()
 }
 
 // This version of the position function is used by the unit tests.
-RackUnit CabinetMount::position (std::string deviceId)
+RackUnit CabinetMount::position (std::string deviceId) const
 {
     for (DeviceMount& device : mountedDevices_)
     {
@@ -88,13 +89,14 @@ RackUnit CabinetMount::position (std::string deviceId)
     return 0_ru;
 }
 
-RackUnit CabinetMount::position ()
+// For now just one cabinet is supported
+Cabinet::Position CabinetMount::position () const
 {
     for (DeviceMount& device : mountedDevices_)
     {
         if (device.deviceId == deviceId_)
-            return device.position;
+            return {0, device.position};
     }
 
-    return 0_ru;
+    return {0, 0_ru};
 }
