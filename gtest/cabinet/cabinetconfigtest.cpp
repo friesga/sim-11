@@ -3,8 +3,10 @@
 #include "configdata/deviceconfig/deviceconfig.h"
 #include "configdata/ba11/ba11l/ba11lconfig/ba11lconfig.h"
 #include "rackunit.h"
+#include "overloaded.h"
 
 #include <fstream>	
+#include <variant>
 #include <gtest/gtest.h>
 
 
@@ -44,17 +46,28 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 	SystemConfig systemConfig =
 		iniProcessor.getSystemConfig ();
 
-	// The only device type in this testset is the BA11-N so if that's
-	// not correct the following tests will fail too.
+	// The systemConfig will hold a H950Config, BA11_LConfig, BA11_NConfig,
+	// RK05Config, KY11_A and two RLUnitConfig objects in alphabetical
+	// order.
 	ASSERT_TRUE (holds_alternative<BA11_LConfig> (systemConfig[0]));
-
-	// The device's type is BA11_N so the configuration is a BA11_NConfig object
 	BA11_LConfig ba11_lConfig = get<BA11_LConfig> (systemConfig[0]);
+	EXPECT_TRUE (ba11_lConfig.position () == 3_ru);
 
-	EXPECT_TRUE (ba11_lConfig.position ("BA11-L") == 3_ru);
-	EXPECT_TRUE (ba11_lConfig.position ("BA11-N") == 6_ru);
-	EXPECT_TRUE (ba11_lConfig.position ("RK05-0") == 12_ru);
-	EXPECT_TRUE (ba11_lConfig.position ("RL02-0") == 18_ru);
-	EXPECT_TRUE (ba11_lConfig.position ("RL01-1") == 24_ru);
-	EXPECT_TRUE (ba11_lConfig.position ("KY11-A") == 30_ru);
+	ASSERT_TRUE (holds_alternative<BA11_NConfig> (systemConfig[1]));
+	BA11_NConfig ba11_nConfig = get<BA11_NConfig> (systemConfig[1]);
+	EXPECT_TRUE (ba11_nConfig.position () == 6_ru);
+
+	ASSERT_TRUE (holds_alternative<KA11Config> (systemConfig[3]));
+	KA11Config ka11Config = get<KA11Config> (systemConfig[3]);
+	KY11_AConfig ky11_aConfig = ka11Config.ky11_aConfig_.value ();
+	EXPECT_TRUE (ky11_aConfig.position () == 30_ru);
+
+	ASSERT_TRUE (holds_alternative<RK11DConfig> (systemConfig[4]));
+	RK11DConfig rk11dConfig = get<RK11DConfig> (systemConfig[4]);
+	EXPECT_TRUE (rk11dConfig.rk05Config[0].value ().position () == 12_ru);
+
+	ASSERT_TRUE (holds_alternative<RL11Config> (systemConfig[5]));
+	RL11Config rl11Config = get<RL11Config> (systemConfig[5]);
+	EXPECT_TRUE (rl11Config.common.rlUnitConfig[0].value ().position () == 18_ru);
+	EXPECT_TRUE (rl11Config.common.rlUnitConfig[1].value ().position () == 24_ru);
 }

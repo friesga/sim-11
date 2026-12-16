@@ -18,6 +18,8 @@ void CabinetMount::reset ()
 
 void CabinetMount::mountDevice (std::string deviceId, RackUnit unitHeight)
 {
+    deviceId_ = deviceId;
+
     mountedDevices_.push_back (DeviceMount {deviceId, unitHeight,
         getRank (deviceId)});
 
@@ -74,11 +76,23 @@ void CabinetMount::calculatePositions ()
     }
 }
 
+// This version of the position function is used by the unit tests.
 RackUnit CabinetMount::position (std::string deviceId)
 {
     for (DeviceMount& device : mountedDevices_)
     {
         if (device.deviceId == deviceId)
+            return device.position;
+    }
+
+    return 0_ru;
+}
+
+RackUnit CabinetMount::position ()
+{
+    for (DeviceMount& device : mountedDevices_)
+    {
+        if (device.deviceId == deviceId_)
             return device.position;
     }
 

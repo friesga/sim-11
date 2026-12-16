@@ -29,6 +29,7 @@ public:
     void mountDevice (std::string deviceId, RackUnit unitHeight);
     void addRanking (std::vector<std::string> ranking);
     RackUnit position (std::string deviceId);
+    RackUnit position ();
 
 private:
     // Note that the order of the struct members depends on the 
@@ -41,11 +42,12 @@ private:
         RackUnit position {0_ru};
     };
 
-    static const size_t NoRanking {999};
-
     void calculatePositions ();
     size_t getRank (const std::string& deviceId);
 
+    std::string deviceId_;
+
+    static const size_t NoRanking {999};
     // The mountedDevices_ vector holds the cabinet mount information for
     // all devices and therefore has to be static.
     inline static std::vector<DeviceMount> mountedDevices_ {};
