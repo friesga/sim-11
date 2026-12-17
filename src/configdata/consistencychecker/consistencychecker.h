@@ -28,7 +28,6 @@ public:
     template<typename TConfig, size_t capacity> void checkMS11Consistency ();
     void checkMM11EConsistency ();
     void checkKDF11_BConsistency ();
-    void checkCabinetConsistency ();
     void checkROMDeviceConsistency ();
 
 private:

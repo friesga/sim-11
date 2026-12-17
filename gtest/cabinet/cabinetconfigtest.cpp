@@ -23,7 +23,6 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 		"units = BA11-L, BA11-N, RK05-0, RL02-0, RL01-1\n"
 		"[BA11-L]\n"
 		"[BA11-N]\n"
-		"cabinet = 0/0\n"
 		"[RK11-D]\n"
 		"units = 1\n"
 		"[RK11-D.RK05]\n"

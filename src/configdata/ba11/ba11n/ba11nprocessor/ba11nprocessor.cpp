@@ -21,13 +21,8 @@ void BA11_NProcessor::processValue (iniparser::Section::ValueIterator valueItera
     (this->*processFunction)(valueIterator->second);
 }
 
-// Check the consistency of the configuration of the BA11-N. A valid cabinet
-// position has to be specified.
 void BA11_NProcessor::checkConsistency ()
-{
-    if (!ba11_nConfig.cabinetPosition.has_value ())
-        throw invalid_argument {"Cabinet position not specified in BA11-N section"};
-}
+{}
 
 void BA11_NProcessor::processSubsection (iniparser::Section *subSection)
 {}
@@ -46,15 +41,4 @@ void BA11_NProcessor::processLogo (iniparser::Value value)
         ba11_nConfig.logo = iter->second;
     else
         throw invalid_argument {"Unavailable BA11-N logo selected"};
-}
-
-void BA11_NProcessor::processCabinet (iniparser::Value value)
-{
-    optional <Cabinet::Position> cabinetPosition =
-        CabinetKeyProcessor::processCabinetKey (value);
-
-    if (!cabinetPosition.has_value ())
-        throw invalid_argument {"Invalid BA11-N cabinet position specified"};
-
-    ba11_nConfig.cabinetPosition = cabinetPosition;
 }

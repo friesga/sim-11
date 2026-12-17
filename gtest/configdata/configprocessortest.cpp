@@ -23,8 +23,7 @@ TEST (ConfigProcessorTest, allSectionsProcessedOnce)
 		"[DLV11-J]\n"
 		"[BDV11]\n"
 		"[RXV21]\n"
-		"[BA11-N]\n"
-		"cabinet = 0/0\n";
+		"[BA11-N]\n";
 		
 	stream >> ft;
 

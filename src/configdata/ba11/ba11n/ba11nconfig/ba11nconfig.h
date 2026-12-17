@@ -15,7 +15,6 @@ using std::nullopt;
 struct BA11_NConfig : public DeviceType<BusType::QBus>, CabinetMount
 {
     BA11_NConfig ();
-    BA11_NConfig (Cabinet::Position cabinetPosition);
 
     // Definition of the available front cover logo's. The logo has no
     // part number and there are no separate BA11-N versions for PDP-11/03's
@@ -29,7 +28,6 @@ struct BA11_NConfig : public DeviceType<BusType::QBus>, CabinetMount
     };
 
     Logo logo {Logo::PDP_1103L};
-    optional<Cabinet::Position> cabinetPosition {nullopt};
 
     // The BA11-N has a height of three rack units
     static const RackUnit unitHeight;

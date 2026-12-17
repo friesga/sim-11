@@ -42,9 +42,8 @@ TEST (BootDeviceConsistencyTest, noBootableDeviceConfigured)
 	stream << "[KD11-NA]\n"
 		"[MSV11]\n"
 		"[DLV11-J]\n"
-        "[BDV11]\n"
-		"[BA11-N]\n"
-		"cabinet = 0/19\n";
+		"[BDV11]\n"
+		"[BA11-N]\n";
 	stream >> ft;
 
 	IniProcessor iniProcessor;
@@ -75,7 +74,6 @@ TEST (BootDeviceConsistencyTest, rxv21CountsAsBootableDevice)
 		"[DLV11-J]\n"
 		"[BDV11]\n"
 		"[BA11-N]\n"
-		"cabinet = 0/19\n"
 		"[RXV21]\n";
 	stream >> ft;
 
@@ -107,7 +105,6 @@ TEST (BootDeviceConsistencyTest, rlv11CountsAsBootableDevice)
 		"[DLV11-J]\n"
 		"[BDV11]\n"
 		"[BA11-N]\n"
-		"cabinet = 0/19\n"
 		"[RLV11]\n";
 	stream >> ft;
 
@@ -138,7 +135,6 @@ TEST (BootDeviceConsistencyTest, rlv12CountsAsBootableDevice)
 		"[DLV11-J]\n"
 		"[BDV11]\n"
 		"[BA11-N]\n"
-		"cabinet = 0/19\n"
 		"[RLV12]\n";
 	stream >> ft;
 

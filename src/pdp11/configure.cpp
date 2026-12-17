@@ -45,8 +45,7 @@ void PDP_11::configureDevices (Window *window,
     busDevices_.emplace_back (new BDV11 (bus_));
     busDevices_.emplace_back (new RXV21 (bus_));
     busDevices_.emplace_back (new RLV12 (bus_));
-    ba11_n_ = std::make_unique<BA11_N> (bus_, window, 
-        BA11_NConfig {Cabinet::Position {0, 19_ru}});
+    ba11_n_ = std::make_unique<BA11_N> (bus_, window, BA11_NConfig {});
 
     installModules ();
     reset ();

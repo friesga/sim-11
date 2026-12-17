@@ -14,7 +14,6 @@ TEST (BA11ConsistencyTest, bothBA11_LAndBA11_NCannotBeConfigured)
 	iniparser::File ft;
 	std::stringstream stream;
 	stream << "[BA11-N]\n"
-		"cabinet = 0/19\n"
 		"[BA11-L]\n";
 	stream >> ft;
 
@@ -45,7 +44,6 @@ TEST (BA11ConsistencyTest, bothBA11_CAndBA11_LCannotBeConfigured)
 	iniparser::File ft;
 	std::stringstream stream;
 	stream << "[BA11-N]\n"
-		"cabinet = 0/19\n"
 		"[BA11-L]\n";
 	stream >> ft;
 
@@ -76,7 +74,6 @@ TEST (BA11ConsistencyTest, noUnibusDevicesOnQbus)
 	iniparser::File ft;
 	std::stringstream stream;
 	stream << "[BA11-N]\n"
-		"cabinet = 0/19\n"
 		"[MS11-P]";
 	stream >> ft;
 
