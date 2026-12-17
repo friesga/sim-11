@@ -74,12 +74,6 @@ void RK05Processor::processWriteProtect (iniparser::Value value)
 	rk05Config.writeProtect = value.asBool ();
 }
 
-void RK05Processor::processCabinet (iniparser::Value value)
-{
-	rk05Config.cabinetPosition =
-		CabinetKeyProcessor::processCabinetKey (value);
-}
-
 void RK05Processor::processSpinUpTime (iniparser::Value value)
 {
 	rk05Config.spinUpTime = value.asInt ();
@@ -92,10 +86,8 @@ void RK05Processor::processSpinUpTime (iniparser::Value value)
 // device in the cabinet.
 void RK05Processor::checkConsistency ()
 {
-	if (!rk05Config.cabinetPosition.has_value ())
-		throw invalid_argument {"Cabinet position not specified in RK05 section"};
-
-	rk05Config.mountDevice ("RK05-" + to_string (rk05Config.unitNumber), rk05Config.unitHeight);
+	rk05Config.mountDevice ("RK05-" + to_string (rk05Config.unitNumber),
+		rk05Config.unitHeight);
 }
 
 void RK05Processor::processSubsection (iniparser::Section* subSection)

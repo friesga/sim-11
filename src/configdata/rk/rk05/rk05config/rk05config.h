@@ -16,7 +16,6 @@ struct RK05ConfigParams;
 struct RK05Config : public CabinetMount
 {
 	u16 unitNumber {0};
-	optional<Cabinet::Position> cabinetPosition {nullopt};
 	string fileName {};
 	bool newFile {false};
 	bool writeProtect {false};

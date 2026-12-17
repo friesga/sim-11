@@ -24,7 +24,6 @@ TEST (RKConfigProcessorTest, configProcessed)
 		"units = 1\n"
 
 		"[RK11-D.RK05]\n"
-		"cabinet = 0/0\n"
 		"filename = rk05.dsk\n"
 		"newfile = true\n"
 		"write-protect = false\n";
@@ -153,19 +152,15 @@ TEST (RKConfigProcessorTest, fileName)
 		"units = 4\n"
 		"[RK11-D.RK05]\n"
 		"unit = 0\n"
-		"cabinet = 0/0\n"
 		"filename = \\somefile\n"
 		"[RK11-D.RK05]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"filename = Windows:{G:\\windowsFileName}, Linux:{/mnt/g/sim-11/linuxFileName\n"
 		"[RK11-D.RK05]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"filename = Linux:linuxFileName, unqualifiedName\n"
 		"[RK11-D.RK05]\n"
 		"unit = 3\n"
-		"cabinet = 0/0\n"
 		"filename = Windows:windowsFileName, unqualifiedName\n";
 
 	stream >> ft;
@@ -203,16 +198,12 @@ TEST (RKConfigProcessorTest, spinUpTimeCorrectlyDefaulted)
 		"units = 4\n"
 		"[RK11-D.RK05]\n"
 		"unit = 0\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
-		"unit = 3\n"
-		"cabinet = 0/0\n";
+		"unit = 3\n";
 
 	stream >> ft;
 
@@ -246,18 +237,14 @@ TEST (RKConfigProcessorTest, spinUpTimeHasCorrectValues)
 		"[RK11-D.RK05]\n"
 		"unit = 0\n"
 		"spin-up-time = 0\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"spin-up-time = 1\n"
 		"[RK11-D.RK05]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"spin-up-time = 2\n"
 		"[RK11-D.RK05]\n"
 		"unit = 3\n"
-		"cabinet = 0/0\n"
 		"spin-up-time = 3\n";
 
 	stream >> ft;
@@ -291,16 +278,12 @@ TEST (RKConfigProcessorTest, unitNumberCorrectlySet)
 		"units = 4\n"
 		"[RK11-D.RK05]\n"
 		"unit = 0\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"[RK11-D.RK05]\n"
-		"unit = 3\n"
-		"cabinet = 0/0\n";
+		"unit = 3\n";
 
 	stream >> ft;
 
