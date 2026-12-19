@@ -23,7 +23,6 @@ TEST (RLV11ConfigProcessorTest, configProcessed)
 		"units = 1\n"
 
 		"[RLV11.RL01]\n"
-		"cabinet = 0/0\n"
 		"filename = rl01.dsk\n"
 		"newfile = true\n"
 		"write-protect = false\n";
@@ -123,19 +122,15 @@ TEST (RLV11ConfigProcessorTest, fileName)
 		"units = 4\n"
 		"[RLV11.RL01]\n"
 		"unit = 0\n"
-		"cabinet = 0/0\n"
 		"filename = \\somefile\n"
 		"[RLV11.RL01]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"filename = Windows:{G:\\windowsFileName}, Linux:{/mnt/g/sim-11/linuxFileName\n"
 		"[RLV11.RL01]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"filename = Linux:linuxFileName, unqualifiedName\n"
 		"[RLV11.RL01]\n"
 		"unit = 3\n"
-		"cabinet = 0/0\n"
 		"filename = Windows:windowsFileName, unqualifiedName\n";
 		
 	stream >> ft;
@@ -173,16 +168,12 @@ TEST (RLV11ConfigProcessorTest, spinUpTimeCorrectlyDefaulted)
 		"units = 4\n"
 		"[RLV11.RL01]\n"
 		"unit = 0\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
-		"unit = 3\n"
-		"cabinet = 0/0\n";
+		"unit = 3\n";
 
 	stream >> ft;
 
@@ -216,18 +207,14 @@ TEST (RLV11ConfigProcessorTest, spinUpTimeHasCorrectValues)
 		"[RLV11.RL01]\n"
 		"unit = 0\n"
 		"spin-up-time = 0\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"spin-up-time = 1\n"
 		"[RLV11.RL01]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"spin-up-time = 2\n"
 		"[RLV11.RL01]\n"
 		"unit = 3\n"
-		"cabinet = 0/0\n"
 		"spin-up-time = 3\n";
 
 	stream >> ft;
@@ -261,16 +248,12 @@ TEST (RLV11ConfigProcessorTest, unitNumberCorrectlySet)
 		"units = 4\n"
 		"[RLV11.RL01]\n"
 		"unit = 0\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
 		"unit = 1\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
 		"unit = 2\n"
-		"cabinet = 0/0\n"
 		"[RLV11.RL01]\n"
-		"unit = 3\n"
-		"cabinet = 0/0\n";
+		"unit = 3\n";
 
 	stream >> ft;
 

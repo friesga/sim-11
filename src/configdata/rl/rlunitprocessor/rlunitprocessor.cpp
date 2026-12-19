@@ -82,12 +82,6 @@ void RLUnitProcessor::processWriteProtect (iniparser::Value value)
 	rlUnitConfig.writeProtect = value.asBool();
 }
 
-void RLUnitProcessor::processCabinet (iniparser::Value value)
-{
-	rlUnitConfig.cabinetPosition =
-		CabinetKeyProcessor::processCabinetKey (value);
-}
-
 void RLUnitProcessor::processSpinUpTime (iniparser::Value value)
 {
 	rlUnitConfig.spinUpTime = value.asInt();
@@ -97,9 +91,6 @@ void RLUnitProcessor::processSpinUpTime (iniparser::Value value)
 // position has to be specified.
 void RLUnitProcessor::checkConsistency ()
 {
-	if (!rlUnitConfig.cabinetPosition.has_value ())
-		throw invalid_argument {"Cabinet position not specified in RL unit section"};
-
 	if (rlUnitConfig.fileName.empty () && rlUnitConfig.newFile)
         throw invalid_argument {"File name must be specified for a new file"};
 

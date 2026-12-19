@@ -26,7 +26,6 @@ struct RLUnitConfig : CabinetMount
 
 	size_t unitNumber {0};
 	RLUnitType rlUnitType {RLUnitType::RL01};
-	optional<Cabinet::Position> cabinetPosition {nullopt};
 	string fileName {};
 	bool newFile {false};
 	bool writeProtect {false};

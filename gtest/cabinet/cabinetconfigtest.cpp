@@ -31,10 +31,8 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 		"units = 2\n"
 		"[RL11.RL02]\n"
 		"unit = 0\n"
-		"cabinet = 0/16\n"
 		"[RL11.RL01]\n"
 		"unit = 1\n"
-		"cabinet = 0/16\n"
 		"[KA11]\n"
 		"[KA11.KY11-A]\n"
 		"cabinet = 0/5\n";
