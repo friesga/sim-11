@@ -34,8 +34,7 @@ TEST (CabinetConfigTest, cabinetPositionIsCalculated)
 		"[RL11.RL01]\n"
 		"unit = 1\n"
 		"[KA11]\n"
-		"[KA11.KY11-A]\n"
-		"cabinet = 0/5\n";
+		"[KA11.KY11-A]\n";
 
 	stream >> ft;
 

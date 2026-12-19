@@ -5,16 +5,10 @@
 #include "types.h"
 #include "configdata/cabinetmount/cabinetmount.h"
 
-#include <optional>
-
-using std::optional;
-using std::nullopt;
-
 struct KY11_AConfig : public CabinetMount
 {
     KY11_AConfig ();
 
-    optional<Cabinet::Position> cabinetPosition {nullopt};
     u16 switchRegister {0};
 
     // The KY11-A panel  has a height of 10.5 inch, i.e. six rack units.

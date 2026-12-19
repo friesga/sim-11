@@ -31,7 +31,6 @@ private:
 
 	map<string, Process> valueProcessors =
 	{
-		{"cabinet", &KY11_AProcessor::processCabinet},
 		{"switch_register",& KY11_AProcessor::processSwitchRegister }
 	};
 

@@ -33,17 +33,6 @@ void KY11_AProcessor::processValue (iniparser::Section::ValueIterator valueItera
     (this->*processFunction)(valueIterator->second);
 }
 
-void KY11_AProcessor::processCabinet (iniparser::Value value)
-{
-    optional <Cabinet::Position> cabinetPosition =
-        CabinetKeyProcessor::processCabinetKey (value);
-
-    if (!cabinetPosition.has_value ())
-        throw std::invalid_argument {"Invalid cabinet position in KY11-A section"};
-
-    ky11_aConfig_.cabinetPosition = cabinetPosition;
-}
-
 void KY11_AProcessor::processSwitchRegister (iniparser::Value value)
 {
     try
@@ -57,10 +46,7 @@ void KY11_AProcessor::processSwitchRegister (iniparser::Value value)
 }
 
 void KY11_AProcessor::checkConsistency ()
-{
-    if (ky11_aConfig_.cabinetPosition == nullopt)
-        throw std::invalid_argument ("KY11-A cabinet position not specified");
-}
+{}
 
 void KY11_AProcessor::processSubsection (iniparser::Section* subSection)
 {}
