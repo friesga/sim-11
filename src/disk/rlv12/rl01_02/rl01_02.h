@@ -59,6 +59,7 @@ public:
     DiskDrive::State driveState () override;
     bool requiresConfirmation () override;
     string cartridgeFileName () const override;
+    size_t capacity () const override;
 
     bool available ();
     u16 driveStatus ();

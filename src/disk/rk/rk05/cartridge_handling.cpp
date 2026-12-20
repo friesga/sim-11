@@ -54,3 +54,8 @@ string RK05::cartridgeFileName () const
 {
     return (cartridge_ != nullptr) ? cartridge_->attachedFileName () : "";
 }
+
+size_t RK05::capacity () const
+{
+    return RKTypes::driveCapacity;
+}

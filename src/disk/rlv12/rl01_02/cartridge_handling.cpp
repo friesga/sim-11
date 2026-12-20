@@ -1,4 +1,5 @@
 #include "rl01_02.h"
+#include "../rlv12const.h"
 
 using std::string;
 
@@ -46,4 +47,10 @@ bool RL01_02::requiresConfirmation ()
 string RL01_02::cartridgeFileName () const
 {
     return (cartridge_ != nullptr) ? cartridge_->attachedFileName () : "";
+}
+
+size_t RL01_02::capacity () const
+{
+    return (driveType_ == DriveType::RL01) ? 
+        RLV12const::RL01capacity : RLV12const::RL02capacity;
 }

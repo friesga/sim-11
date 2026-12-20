@@ -22,6 +22,7 @@ public:
     virtual State driveState () = 0;
     virtual bool requiresConfirmation () = 0;
     virtual std::string cartridgeFileName () const = 0;
+    virtual size_t capacity () const = 0;
     virtual ~DiskDrive () = default;
 };
 

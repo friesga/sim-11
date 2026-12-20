@@ -24,6 +24,12 @@ namespace RKTypes
     u16 const CylindersPerDisk = 203;
     u16 const WordsPerSector = 256;
 
+    // The last three cylinders of a disk are spares and aren't to be
+    // included in the drive's capacity.
+    size_t const BytesPerWord  = 2;
+    size_t constexpr driveCapacity = SectorsPerSurface * NumberOfHeads *
+        (CylindersPerDisk - 3) * WordsPerSector * BytesPerWord;
+
     // Definition of the RK05 drive format
     Geometry const rk05Geometry_ {RKTypes::SectorsPerSurface,
         RKTypes::NumberOfHeads, RKTypes::CylindersPerDisk,

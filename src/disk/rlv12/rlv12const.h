@@ -20,6 +20,12 @@ namespace RLV12const
     static constexpr int32_t RL01cylindersPerCartridge = 256;
     static constexpr int32_t RL02cylindersPerCartridge = 512;
 
+    static constexpr size_t bytesPerWord = 2;
+    static constexpr size_t RL01capacity = wordsPerSector * sectorsPerSurface *
+        surfacesPerCylinder * RL01cylindersPerCartridge * bytesPerWord;
+    static constexpr size_t RL02capacity = wordsPerSector * sectorsPerSurface *
+        surfacesPerCylinder * RL02cylindersPerCartridge * bytesPerWord;
+
     static constexpr int32_t maxDrivesPerController = 4;
     static constexpr int32_t maxTransfer = sectorsPerSurface * wordsPerSector;
 
