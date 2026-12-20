@@ -76,6 +76,12 @@ void WASMCartridgeHandler::loadCartridge ()
 
 void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)
 {
+    if (selectedFile->size () != diskDrive_->capacity ())
+    {
+        messageBox_.open ("The size of the selected file doesn't equal the drive's capacity");
+        return;
+    }
+
     uploadedFileName_ = "/"+ selectedFile->name ();
 
     dialog_.copyToMemfs (selectedFile, uploadedFileName_,
