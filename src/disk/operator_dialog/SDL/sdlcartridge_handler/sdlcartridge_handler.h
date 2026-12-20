@@ -41,6 +41,7 @@ private:
     const OperatorAction getOperatorAction (int x, int y);
     void unloadCartridge ();
     void loadCartridge ();
+    void loadingCartridge ();
 };
 
 #endif // _SDL_CARTRIDGE_HANDLER_H_

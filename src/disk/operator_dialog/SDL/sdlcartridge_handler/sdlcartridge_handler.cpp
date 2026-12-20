@@ -1,6 +1,9 @@
 #include "sdlcartridge_handler.h"
 
 #include <iostream>
+#include <filesystem>
+
+using std::filesystem::file_size;
 
 SDLCartridgeHandler::SDLCartridgeHandler (DiskDrive* diskDrive)
     :
@@ -81,21 +84,8 @@ void SDLCartridgeHandler::loadCartridge ()
     switch (diskDrive_->driveState ())
     {
         case DiskDrive::State::NoCartridgeLoaded:
-        {
-            SDLFileDialog::DialogResult dialogResult =
-                fileDialog_.loadFileDialog ();
-
-            if (dialogResult)
-            {
-                diskDrive_->loadCartridge (dialogResult.value ());
-
-                if (diskDrive_->requiresConfirmation ())
-                    messageBox_.show ("Cartridge has been loaded");
-            }
-            else
-                messageBox_.show ("Cartridge could not be loaded");
+            loadingCartridge ();
             break;
-        }
 
         case DiskDrive::State::NoPower:
              messageBox_.show ("Apply power before the cartridge can be loaded");
@@ -113,4 +103,26 @@ void SDLCartridgeHandler::loadCartridge ()
             messageBox_.show ("Unknown error on loading of cartridge");
             break;
     }
+}
+
+void SDLCartridgeHandler::loadingCartridge ()
+{
+    SDLFileDialog::DialogResult dialogResult =
+        fileDialog_.loadFileDialog ();
+
+        if (dialogResult)
+        {
+            if (file_size (dialogResult.value ()) != diskDrive_->capacity ())
+            {
+                messageBox_.show ("The size of the selected file doesn't equal the drive's capacity");
+                return;
+            }
+
+            diskDrive_->loadCartridge (dialogResult.value ());
+
+            if (diskDrive_->requiresConfirmation ())
+                messageBox_.show ("Cartridge has been loaded");
+        }
+        else
+            messageBox_.show ("Cartridge could not be loaded");
 }
