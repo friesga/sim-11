@@ -37,6 +37,10 @@ void WASMCartridgeHandler::menuItemSelected (const MenuOption* menuOption)
             loadCartridge ();
             break;
 
+        case OperatorAction::LoadScratchCartridge:
+            loadScratchCartridge ();
+            break;
+
         case OperatorAction::DownloadCartridge:
             downloadCartridge ();
             break;
@@ -72,6 +76,18 @@ void WASMCartridgeHandler::loadCartridge ()
             messageBox_.open ("Unknown error on loading of cartridge");
             break;
     }
+}
+
+void WASMCartridgeHandler::loadScratchCartridge ()
+{
+    if (!diskDrive_->loadScratchCartridge ())
+    {
+        messageBox_.open ("Error on loading a scratch cartridge");
+        return;
+    }
+
+    if (diskDrive_->requiresConfirmation ())
+        messageBox_.open ("Scratch cartridge has been loaded");
 }
 
 void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)

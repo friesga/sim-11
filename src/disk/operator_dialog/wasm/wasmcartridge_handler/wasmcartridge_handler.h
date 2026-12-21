@@ -31,9 +31,10 @@ private:
 
     const MenuOptionListImpl<OperatorActionOption> operatorActionMenu
     {
-        OperatorActionOption {OperatorAction::UnloadCartridge,   "Unload Cartridge"},
-        OperatorActionOption {OperatorAction::DownloadCartridge, "Download Cartridge"},
-        OperatorActionOption {OperatorAction::LoadCartridge,     "Load Cartridge"}
+        OperatorActionOption {OperatorAction::UnloadCartridge,      "Unload cartridge"},
+        OperatorActionOption {OperatorAction::DownloadCartridge,    "Download cartridge"},
+        OperatorActionOption {OperatorAction::LoadCartridge,        "Load cartridge"},
+        OperatorActionOption {OperatorAction::LoadScratchCartridge, "Load scratch cartridge"}
     };
 
     WASMPopupMenu popupMenu_ {operatorActionMenu,
@@ -44,6 +45,7 @@ private:
     std::string uploadedFileName_;
 
     void loadCartridge ();
+    void loadScratchCartridge ();
     void unloadCartridge ();
     void downloadCartridge ();
     void fileSelected (WASMFileDialog::File* selectedFile);
