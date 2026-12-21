@@ -62,6 +62,7 @@ public:
     // Functions required by the Diskdrive interface
     bool unloadCartridge () override;
     bool loadCartridge (std::string fileName) override;
+    bool loadScratchCartridge () override;
     DiskDrive::State driveState () override;
     bool requiresConfirmation () override;
     string cartridgeFileName () const override;

@@ -26,11 +26,13 @@ public:
 
 private:
     using OperatorActionOption = MenuOptionImpl<OperatorAction>;
+    using CartridgeAction = std::function<void ()>;
 
     const MenuOptionListImpl<OperatorActionOption> operatorActionMenu
     {
-        OperatorActionOption {OperatorAction::UnloadCartridge,   "Unload Cartridge"},
-        OperatorActionOption {OperatorAction::LoadCartridge,   "Load Cartridge"}
+        OperatorActionOption {OperatorAction::UnloadCartridge,   "Unload cartridge"},
+        OperatorActionOption {OperatorAction::LoadCartridge,   "Load cartridge"},
+        OperatorActionOption {OperatorAction::LoadScratchCartridge,   "Load scratch cartridge"}
     };
 
      SDLPopupMenu popupMenu_ {operatorActionMenu};
@@ -40,8 +42,9 @@ private:
 
     const OperatorAction getOperatorAction (int x, int y);
     void unloadCartridge ();
+    void applyCartridgeAction (CartridgeAction action);
+    void loadScratchCartridge ();
     void loadCartridge ();
-    void loadingCartridge ();
 };
 
 #endif // _SDL_CARTRIDGE_HANDLER_H_

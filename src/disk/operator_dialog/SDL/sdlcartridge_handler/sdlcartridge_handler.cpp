@@ -4,6 +4,7 @@
 #include <filesystem>
 
 using std::filesystem::file_size;
+using std::bind;
 
 SDLCartridgeHandler::SDLCartridgeHandler (DiskDrive* diskDrive)
     :
@@ -21,7 +22,13 @@ void SDLCartridgeHandler::operatorActionRequested (int x, int y)
             break;
             
         case OperatorAction::LoadCartridge:
-            loadCartridge ();
+            applyCartridgeAction (bind (&SDLCartridgeHandler::loadCartridge,
+                this));
+            break;
+
+        case OperatorAction::LoadScratchCartridge:
+            applyCartridgeAction (bind (&SDLCartridgeHandler::loadScratchCartridge,
+                this));
             break;
 
         case OperatorAction::DownloadCartridge:
@@ -79,12 +86,12 @@ void SDLCartridgeHandler::unloadCartridge ()
     }
 }
 
-void SDLCartridgeHandler::loadCartridge ()
+void SDLCartridgeHandler::applyCartridgeAction (CartridgeAction action)
 {
     switch (diskDrive_->driveState ())
     {
         case DiskDrive::State::NoCartridgeLoaded:
-            loadingCartridge ();
+            (action) ();
             break;
 
         case DiskDrive::State::NoPower:
@@ -105,24 +112,44 @@ void SDLCartridgeHandler::loadCartridge ()
     }
 }
 
-void SDLCartridgeHandler::loadingCartridge ()
+
+// RK05 images are distributed in several sizes, including or excluding the
+// theree spare tracks or even as incomplete disk images. We therefore
+// only check if the image doesn't exceed the drive's capacity.
+void SDLCartridgeHandler::loadCartridge ()
 {
     SDLFileDialog::DialogResult dialogResult =
         fileDialog_.loadFileDialog ();
 
         if (dialogResult)
         {
-            if (file_size (dialogResult.value ()) != diskDrive_->capacity ())
+            if (file_size (dialogResult.value ()) > diskDrive_->capacity ())
             {
                 messageBox_.show ("The size of the selected file doesn't equal the drive's capacity");
                 return;
             }
 
-            diskDrive_->loadCartridge (dialogResult.value ());
+            if (!diskDrive_->loadCartridge (dialogResult.value ()))
+            {
+                messageBox_.show ("Error on loading the cartridge");
+                return;
+            }
 
             if (diskDrive_->requiresConfirmation ())
                 messageBox_.show ("Cartridge has been loaded");
         }
         else
             messageBox_.show ("Cartridge could not be loaded");
+}
+
+void SDLCartridgeHandler::loadScratchCartridge ()
+{
+    if (!diskDrive_->loadScratchCartridge ())
+    {
+        messageBox_.show ("Error on loading a scratch cartridge");
+        return;
+    }
+
+    if (diskDrive_->requiresConfirmation ())
+        messageBox_.show ("Scratch cartridge has been loaded");
 }

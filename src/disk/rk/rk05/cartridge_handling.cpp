@@ -38,6 +38,23 @@ bool RK05::loadCartridge (string fileName)
     return true;
 }
 
+bool RK05::loadScratchCartridge ()
+{
+    if (driveState () != DiskDrive::State::NoCartridgeLoaded)
+        return false;
+
+    cartridge_ = Cartridge::create ("scratch.dsk", RKTypes::rk05Geometry_,
+        Cartridge::OpenMode::NewFile);
+
+    if (cartridge_ == nullptr)
+        return false;
+    
+    audioPlayer_->play ({{"Load cartridge.wav", PlaybackMode::OneShot}});
+    driveSystem_->show (Front::State::Secondary);
+    stateMachine_->dispatch (LoadedCartridge {});
+    return true;
+}
+
 DiskDrive::State RK05::driveState ()
 {
     return driveStateMapping_[static_cast<size_t> (stateMachine_->currentState ().index ())];

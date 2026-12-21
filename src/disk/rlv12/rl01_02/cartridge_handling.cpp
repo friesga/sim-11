@@ -32,6 +32,21 @@ bool RL01_02::loadCartridge (string fileName)
     return true;
 }
 
+bool RL01_02::loadScratchCartridge ()
+{
+    if (driveState () != DiskDrive::State::NoCartridgeLoaded)
+        return false;
+
+    cartridge_ = Cartridge::create ("scratch.dsk", geometry_,
+        Cartridge::OpenMode::NewFile);
+
+    if (cartridge_ == nullptr)
+        return false;
+    
+    stateMachine_->dispatch (LoadedCartridge {});
+    return true;
+}
+
 DiskDrive::State RL01_02::driveState ()
 {
     return driveStateMapping_[static_cast<size_t> (stateMachine_->currentState ().index ())];
