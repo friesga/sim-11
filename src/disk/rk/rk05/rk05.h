@@ -209,6 +209,7 @@ private:
     u16 cylinderFromLBN (u32 lbn);
     void BPOKReceiver (bool signalValue);
     void handleOperatorRequest (InputEvent const* event);
+    bool handleCartridgeLoading (std::function<std::unique_ptr<Cartridge> ()> createCartridge);
 };
 
 

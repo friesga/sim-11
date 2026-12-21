@@ -23,32 +23,32 @@ bool RK05::unloadCartridge ()
 
 bool RK05::loadCartridge (string fileName)
 {
-    if (driveState () != DiskDrive::State::NoCartridgeLoaded)
-        return false;
-
-    cartridge_ = Cartridge::create (fileName, RKTypes::rk05Geometry_,
-        Cartridge::OpenMode::ReadWrite);
-
-    if (cartridge_ == nullptr)
-        return false;
-    
-    audioPlayer_->play ({{"Load cartridge.wav", PlaybackMode::OneShot}});
-    driveSystem_->show (Front::State::Secondary);
-    stateMachine_->dispatch (LoadedCartridge {});
-    return true;
+    return handleCartridgeLoading ([&fileName] ()
+    {
+        return Cartridge::create (fileName, RKTypes::rk05Geometry_,
+            Cartridge::OpenMode::ReadWrite);
+    });
 }
 
 bool RK05::loadScratchCartridge ()
 {
+    return handleCartridgeLoading ([] ()
+    {
+        return Cartridge::create ("scratch.dsk", RKTypes::rk05Geometry_,
+            Cartridge::OpenMode::NewFile);
+    });
+}
+
+bool RK05::handleCartridgeLoading (std::function<std::unique_ptr<Cartridge> ()> createCartridge)
+{
     if (driveState () != DiskDrive::State::NoCartridgeLoaded)
         return false;
 
-    cartridge_ = Cartridge::create ("scratch.dsk", RKTypes::rk05Geometry_,
-        Cartridge::OpenMode::NewFile);
+    cartridge_ = createCartridge ();
 
     if (cartridge_ == nullptr)
         return false;
-    
+
     audioPlayer_->play ({{"Load cartridge.wav", PlaybackMode::OneShot}});
     driveSystem_->show (Front::State::Secondary);
     stateMachine_->dispatch (LoadedCartridge {});
