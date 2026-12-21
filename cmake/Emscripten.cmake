@@ -77,8 +77,8 @@ target_link_options(${SIM11_WASM_TARGET} PRIVATE
     # filesystem for the sim-11.net WebAssembly build as the website  will
     # include a machine-specific filesystem.
     "SHELL:--preload-file ${CMAKE_BINARY_DIR}/resources@/resources"
-    "SHELL:--preload-file ${CMAKE_BINARY_DIR}/config@/config"
-    "SHELL:--preload-file ${CMAKE_BINARY_DIR}/systems@/systems"
+    # "SHELL:--preload-file ${CMAKE_BINARY_DIR}/config@/config"
+    # "SHELL:--preload-file ${CMAKE_BINARY_DIR}/systems@/systems"
 )
 
 set_property(TARGET ${SIM11_WASM_TARGET} APPEND PROPERTY
