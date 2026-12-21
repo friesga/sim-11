@@ -197,6 +197,7 @@ private:
     DriveType determineDriveType (const RLUnitConfig& rlUnitConfig);
     size_t fileSize (string filePath) const;
     void handleOperatorRequest (InputEvent const* inputEvent);
+    bool handleCartridgeLoading (std::function<std::unique_ptr<Cartridge> ()> createCartridge);
 };
 
 // Definition of the state machine for the drive. The class has to be defined
