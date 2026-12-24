@@ -29,11 +29,16 @@ bool RL01_02::loadCartridge (string fileName)
 
 bool RL01_02::loadScratchCartridge ()
 {
-    return handleCartridgeLoading ([this] ()
+    bool cartridgeCreated = handleCartridgeLoading ([this] ()
     {
         return Cartridge::create ("scratch.dsk", geometry_,
             Cartridge::OpenMode::NewFile);
     });
+
+    if (cartridgeCreated)
+        cartridge_->createBadBlockTable ();
+
+    return cartridgeCreated;
 }
 
 bool RL01_02::handleCartridgeLoading (function<std::unique_ptr<Cartridge> ()> createCartridge)
