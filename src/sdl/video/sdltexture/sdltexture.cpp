@@ -80,5 +80,6 @@ pair<int, int> SDLTexture::dimensions () const
     float width, height;
 
     SDL_GetTextureSize (sdl2_Texture_, &width, &height);
-    return make_pair (round (width), round (height));
+    return make_pair (static_cast<int> (round (width)),
+        static_cast<int> (round (height)));
 }
