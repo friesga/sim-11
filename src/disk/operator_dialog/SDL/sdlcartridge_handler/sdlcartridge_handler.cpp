@@ -26,8 +26,8 @@ void SDLCartridgeHandler::operatorActionRequested (int x, int y)
                 this));
             break;
 
-        case OperatorAction::LoadScratchCartridge:
-            applyCartridgeAction (bind (&SDLCartridgeHandler::loadScratchCartridge,
+        case OperatorAction::LoadBlankCartridge:
+            applyCartridgeAction (bind (&SDLCartridgeHandler::loadBlankCartridge,
                 this));
             break;
 
@@ -142,14 +142,14 @@ void SDLCartridgeHandler::loadCartridge ()
             messageBox_.show ("Cartridge could not be loaded");
 }
 
-void SDLCartridgeHandler::loadScratchCartridge ()
+void SDLCartridgeHandler::loadBlankCartridge ()
 {
-    if (!diskDrive_->loadScratchCartridge ())
+    if (!diskDrive_->loadBlankCartridge ())
     {
-        messageBox_.show ("Error on loading a scratch cartridge");
+        messageBox_.show ("Error on loading a blank cartridge");
         return;
     }
 
     if (diskDrive_->requiresConfirmation ())
-        messageBox_.show ("Scratch cartridge has been loaded");
+        messageBox_.show ("Blank cartridge has been loaded");
 }

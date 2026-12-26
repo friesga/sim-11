@@ -18,7 +18,7 @@ public:
         UnloadCartridge,
         DownloadCartridge,
         LoadCartridge,
-        LoadScratchCartridge,
+        LoadBlankCartridge,
         None
     };
 

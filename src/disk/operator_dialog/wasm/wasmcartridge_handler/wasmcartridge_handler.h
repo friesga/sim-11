@@ -34,7 +34,7 @@ private:
         OperatorActionOption {OperatorAction::UnloadCartridge,      "Unload cartridge"},
         OperatorActionOption {OperatorAction::DownloadCartridge,    "Download cartridge"},
         OperatorActionOption {OperatorAction::LoadCartridge,        "Load cartridge"},
-        OperatorActionOption {OperatorAction::LoadScratchCartridge, "Load scratch cartridge"}
+        OperatorActionOption {OperatorAction::LoadBlankCartridge, "Load blank cartridge"}
     };
 
     WASMPopupMenu popupMenu_ {operatorActionMenu,
@@ -45,7 +45,7 @@ private:
     std::string uploadedFileName_;
 
     void loadCartridge ();
-    void loadScratchCartridge ();
+    void loadBlankCartridge ();
     void unloadCartridge ();
     void downloadCartridge ();
     void fileSelected (WASMFileDialog::File* selectedFile);

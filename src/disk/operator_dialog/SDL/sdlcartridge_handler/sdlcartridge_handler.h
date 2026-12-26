@@ -32,7 +32,7 @@ private:
     {
         OperatorActionOption {OperatorAction::UnloadCartridge,   "Unload cartridge"},
         OperatorActionOption {OperatorAction::LoadCartridge,   "Load cartridge"},
-        OperatorActionOption {OperatorAction::LoadScratchCartridge,   "Load scratch cartridge"}
+        OperatorActionOption {OperatorAction::LoadBlankCartridge,   "Load blank cartridge"}
     };
 
      SDLPopupMenu popupMenu_ {operatorActionMenu};
@@ -43,7 +43,7 @@ private:
     const OperatorAction getOperatorAction (int x, int y);
     void unloadCartridge ();
     void applyCartridgeAction (CartridgeAction action);
-    void loadScratchCartridge ();
+    void loadBlankCartridge ();
     void loadCartridge ();
 };
 

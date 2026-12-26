@@ -27,7 +27,7 @@ bool RL01_02::loadCartridge (string fileName)
     });
 }
 
-bool RL01_02::loadScratchCartridge ()
+bool RL01_02::loadBlankCartridge ()
 {
     bool cartridgeCreated = handleCartridgeLoading ([this] ()
     {

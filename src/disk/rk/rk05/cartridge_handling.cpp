@@ -30,7 +30,7 @@ bool RK05::loadCartridge (string fileName)
     });
 }
 
-bool RK05::loadScratchCartridge ()
+bool RK05::loadBlankCartridge ()
 {
     return handleCartridgeLoading ([] ()
     {

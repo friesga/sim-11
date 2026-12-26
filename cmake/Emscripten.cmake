@@ -84,8 +84,8 @@ target_link_options(${SIM11_WASM_TARGET} PRIVATE
 set_property(TARGET ${SIM11_WASM_TARGET} APPEND PROPERTY
     LINK_DEPENDS
         "${CMAKE_SOURCE_DIR}/src/sim-11-shell.html"
-        "${CMAKE_BINARY_DIR}/config/pdp-11_03.ini"
-        "${CMAKE_BINARY_DIR}/config/pdp-11_20.ini"
+   #     "${CMAKE_BINARY_DIR}/config/pdp-11_03.ini"
+   #     "${CMAKE_BINARY_DIR}/config/pdp-11_20.ini"
 )
 
 set_target_properties(${SIM11_WASM_TARGET} PROPERTIES
