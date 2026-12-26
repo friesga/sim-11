@@ -92,11 +92,15 @@ void WASMCartridgeHandler::loadBlankCartridge ()
 
 void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)
 {
-    if (selectedFile->size () != diskDrive_->capacity ())
+    if (selectedFile->size () > diskDrive_->capacity ())
     {
-        messageBox_.open ("The size of the selected file doesn't equal the drive's capacity");
+        messageBox_.open ("The size of the selected file exceeds the drive capacity");
         return;
     }
+
+    if (selectedFile->size () < diskDrive_->capacity ())
+        messageBox_.open ("Warning: The file size is less than the drive capacity.\n\
+The image may not be suitable for the drive and might be clobbered.");
 
     uploadedFileName_ = "/"+ selectedFile->name ();
 
