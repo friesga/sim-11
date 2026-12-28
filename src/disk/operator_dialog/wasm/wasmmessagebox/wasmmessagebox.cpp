@@ -22,19 +22,15 @@ WASMMessageBox::BindingsRegistrar::BindingsRegistrar ()
 
 const WASMMessageBox::BindingsRegistrar WASMMessageBox::bindingsRegistrar_;
 
-WASMMessageBox::WASMMessageBox (MessageCallback messageCallback)
-    :
-    messageCallback_ {move (messageCallback)}
-{}
-
 WASMMessageBox::~WASMMessageBox ()
 {
     // JavaScript holds our address; make sure it is forgotten.
     jsMessageBox ().call<void> ("close", jsKey ());
 }
 
-void WASMMessageBox::open (string message)
+void WASMMessageBox::open (string message,  MessageCallback callback)
 {
+     messageCallback_ = move (callback);
     jsMessageBox ().call<void> ("open", jsKey (), message);
 }
 
@@ -57,7 +53,7 @@ uintptr_t WASMMessageBox::jsKey () const
 void WASMMessageBox::acknowledged ()
 {
     // Copy the callback: it may destroy this object while running.
-    MessageCallback callback = messageCallback_;
+    MessageCallback callback = move (messageCallback_);
     if (callback)
         callback ();
 }

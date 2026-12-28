@@ -20,7 +20,7 @@ class WASMMessageBox
 public:
     using MessageCallback = std::function<void ()>;
 
-    explicit WASMMessageBox (MessageCallback messageCallback);
+    WASMMessageBox () = default;
     ~WASMMessageBox ();
 
     // The address of this object is passed to JavaScript, so the
@@ -33,7 +33,7 @@ public:
     // Prints the given string in the messagebox and calls messageCallback
     // when acknowledged by the user. An already open messagebox of this
     // object is closed first without invoking the callback.
-    void open (std::string message);
+    void open (std::string message,  MessageCallback callback = {});
 
 private:
     // Called from JavaScript (wasmmessagebox.js) as

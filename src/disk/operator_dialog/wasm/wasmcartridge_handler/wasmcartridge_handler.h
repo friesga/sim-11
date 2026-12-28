@@ -39,11 +39,9 @@ private:
 
     WASMPopupMenu popupMenu_ {operatorActionMenu,
         [this] (const MenuOption* menuOption) {this->menuItemSelected (menuOption); }};
-    WASMMessageBox messageBox_ {[this] {return; }};
-    WASMMessageBox preUploadFilemessageBox_ {[this] {this->uploadFile (selectedFile_); }};
+    WASMMessageBox messageBox_;
     WASMFileDialog dialog_;
     DiskDrive* diskDrive_;
-    WASMFileDialog::File* selectedFile_;
     std::string uploadedFileName_;
 
     void loadCartridge ();
