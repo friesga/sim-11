@@ -99,9 +99,21 @@ void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)
     }
 
     if (selectedFile->size () < diskDrive_->capacity ())
-        messageBox_.open ("Warning: The file size is less than the drive capacity.\n\
-The image may not be suitable for the drive and might be clobbered.");
+    {
+        // Set the selected file for use by preUploadFilemessageBox. This will
+        // call uploadFile() with the selected file as parameter.
+        selectedFile_ = selectedFile;
 
+        preUploadFilemessageBox_.open ("Warning: The file size is less than the drive capacity.\n\
+The image may not be suitable for the drive and might be clobbered.");
+        return;
+    }
+
+    uploadFile (selectedFile);
+}
+
+void WASMCartridgeHandler::uploadFile (WASMFileDialog::File* selectedFile)
+{
     uploadedFileName_ = "/"+ selectedFile->name ();
 
     dialog_.copyToMemfs (selectedFile, uploadedFileName_,
