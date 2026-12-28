@@ -92,6 +92,10 @@ void WASMCartridgeHandler::loadBlankCartridge ()
 
 void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)
 {
+    if (selectedFile == nullptr)
+        // The user cancelled the upload
+        return;
+
     if (selectedFile->size () > diskDrive_->capacity ())
     {
         messageBox_.open ("The size of the selected file exceeds the drive capacity");
