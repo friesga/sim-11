@@ -131,7 +131,7 @@ void SDLCartridgeHandler::loadCartridge ()
 
             if (file_size (dialogResult.value ()) < diskDrive_->capacity ())
                 messageBox_.show ("Warning: The file size is less than the drive capacity.\n\
-The image may not be suitable for the drive and might be clobbered.");
+The image may not be suitable for the drive.");
 
             if (!diskDrive_->loadCartridge (dialogResult.value ()))
             {

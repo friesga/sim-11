@@ -105,7 +105,7 @@ void WASMCartridgeHandler::fileSelected (WASMFileDialog::File* selectedFile)
     if (selectedFile->size () < diskDrive_->capacity ())
     {
         messageBox_.open ("Warning: The file size is less than the drive capacity.\n\
-The image may not be suitable for the drive and might be clobbered.",
+The image may not be suitable for the drive.",
         [this, selectedFile] {uploadFile (selectedFile); });
         return;
     }
