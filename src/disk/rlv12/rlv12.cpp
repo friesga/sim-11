@@ -220,10 +220,12 @@ void RLV12::memAddrToRegs (u32 memoryAddress)
 // used, for 22-bit systems the BAE register is used.
 BusAddress RLV12::memAddrFromRegs ()
 {
-    if (!(rlType_ == RLV12const::RLType::RLV12 && _22bit_))
-        return BusAddress ((getBA16BA17 (csr_) << 16) | bar_, BusAddress::Width::_22Bit);
+    if (rlType_ == RLV12const::RLType::RLV12 && _22bit_)
+        return BusAddress ((bae_ << 16) | bar_,
+            BusAddress::Width::_22Bit);
     else
-        return BusAddress ((bae_ << 16) | bar_, BusAddress::Width::_18Bit);
+        return BusAddress ((getBA16BA17 (csr_) << 16) | bar_,
+            BusAddress::Width::_18Bit);
 }
 
 // Update the BAE register bits 00 and 01 from the contents of the CSR BA16

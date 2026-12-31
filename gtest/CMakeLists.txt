@@ -106,6 +106,7 @@ set (GTEST_SRCS
     rlv12/rlv12configprocessortest.cpp
     rlv12/rlv12attachtest.cpp
     rlv12/rlv12maintenancetest.cpp
+    rlv12/rlv12memoryaddressingtest.cpp
     rlv12/rlv12getstatustest.cpp
     rlv12/rlv12readheadertest.cpp
     rlv12/rlv12readdatatest.cpp
